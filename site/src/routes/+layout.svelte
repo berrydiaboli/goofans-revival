@@ -118,8 +118,9 @@
 			}
 		}
 
-		*:not(:hover) > & {
-			display: none;
+		*:not(:hover) + &:not(:hover) {
+			visibility: hidden;
+			height: 0;
 		}
 	}
 </style>
