@@ -2,3 +2,25 @@
 Revival of the goofans.com site for the community
 
 # NO AI WILL BE USED IN THIS PROJECT!
+
+# Setup
+You will need:
+- [node.js](https://nodejs.org/)
+- [pnpm](https://pnpm.io/)
+
+Run this in the root of the project to install the required modules
+```sh
+pnpm ci
+```
+
+## Frontend
+
+Run this in the `site` directory to start the frontend server
+```sh
+pnpm run preview
+```
+
+OR run this if you are actively developing (this refreshes with your changes while you edit)
+```sh
+pnpm run dev
+```
