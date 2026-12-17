@@ -10,22 +10,38 @@
 </svelte:head>
 
 <div class="wrapper">
-	<div>{@render children()}</div>
+	<div class="header">
+		<ul class="links">
+			<li><a href="">Goofans</a></li>
+			<li><a href="">World of Goo</a></li>
+			<li><a href="">GooTool</a></li>
+			<li><a href="">World of Goo Addins</a></li>
+			<li><a href="">Developers</a></li>
+		</ul>
+	</div>
+	<div class="body">{@render children()}</div>
 </div>
 
+<footer></footer>
+
 <style>
-
-	* {
-		margin: 0;
-		padding: 0;
-	}
-
 	.wrapper {
-		width: 100%;
-		height: 100%;
-		background-color: aqua;
-		padding: 0;
-		margin: 0;
+		background-color: rgb(154, 211, 227);
+		width: 80%;
+		margin: 0 auto;
+	}
+	.links {
+		display: flex;
+		list-style-type: none;
+		li {
+			padding: 10px;
+			a {
+				color: white;
+				text-decoration: none;
+				background-color: blueviolet;
+				padding: 10px;
+			}
+		}
 	}
 </style>
 
