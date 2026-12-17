@@ -5,7 +5,10 @@
 		"types": [
 			"$app/types",
 			"node"
-		]
+		],
+		"paths": {
+      		"@goofans/api": ["../api/src/index.js"]
+		}
 	},
 	"include": ["src", "vite.config.ts"]
 }

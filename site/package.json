@@ -1,5 +1,5 @@
 {
-	"name": "site",
+	"name": "@goofans/site",
 	"version": "0.0.1",
 	"private": true,
 	"type": "module",
@@ -12,6 +12,9 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''"
+	},
+	"dependencies": {
+		"@goofans/api": "workspace:*"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-node": "^6.0.2",
