@@ -78,13 +78,15 @@
 		display: flex;
 		list-style-type: none;
 		float: right;
+		
 		li {
 			padding: 0px;
+			margin-right: 10px;
 			a {
 				display:block;
 				color: rgb(0, 0, 0);
 				text-decoration: none;
-				background-color: #97d296;
+				background: linear-gradient(180deg,rgb(90, 219, 122, 1) 0%, rgb(123, 255, 138) 100%);
 				border-width: 2px;
 				border-color: #362d17;
 				border-style: solid;
@@ -93,7 +95,8 @@
 			a:hover {
 				color: rgb(0, 0, 0);
 				text-decoration: underline;
-				background-color: #7aaa79;
+				background-color: rgb(122, 170, 121);
+				background: linear-gradient(180deg,rgb(132, 182, 131) 0%, rgb(132, 182, 131) 100%);
 			}
 		}
 	}
@@ -103,9 +106,15 @@
 		padding: 0;
 		margin: 0;
 		li {
+			margin: 0;
 			a {
 				border-top: none;
 				background-color: #bbd296;
+				background: linear-gradient(180deg,rgb(190, 201, 76) 0%, rgba(219, 219, 90, 1) 100%);
+			}
+			a:hover {
+				background-color: rgb(152, 178, 110);
+				background: linear-gradient(180deg,rgb(152, 178, 110) 0%, rgba(152, 178, 110) 100%);
 			}
 		}
 
