@@ -13,8 +13,27 @@
 	<div class="header">
 		<ul class="links">
 			<li>
-				<a href="">Goofans</a>
+				<a href="/">Goofans</a>
 				<ul class="collapsedLinks">
+					<li><a href="">Portal</a></li>
+					<li><a href="">Porta34523l</a></li>
+					<li><a href="">Por53tal</a></li>
+					<li><a href="">Por345tal</a></li>
+				</ul>
+			</li>
+			<li>
+				<a href="">World of Goo</a>
+				<ul class="collapsedLinks">
+					<li><a href="">Portal</a></li>
+					<li><a href="">Porta345323l</a></li>
+				</ul>
+			</li>
+			<li>
+				<a href="">GooTool</a>
+				<ul class="collapsedLinks">
+					<li><a href="">Portal</a></li>
+					<li><a href="">Porta345323l</a></li>
+					<li><a href="">Por53tal</a></li>
 					<li><a href="">Portal</a></li>
 					<li><a href="">Portal</a></li>
 					<li><a href="">Portal</a></li>
@@ -22,14 +41,25 @@
 				</ul>
 			</li>
 			<li>
-				<a href="">World of Goo</a>
-				<ul>
-					<li><a href=""></a></li>
+				<a href="">World of Goo Addins</a>
+				<ul class="collapsedLinks">
+					<li><a href="">Portal</a></li>
+					<li><a href="">Porta345323l</a></li>
+					<li><a href="">Por53tal</a></li>
+					<li><a href="">Portal</a></li>
 				</ul>
 			</li>
-			<li><a href="">GooTool</a></li>
-			<li><a href="">World of Goo Addins</a></li>
-			<li><a href="">Developers</a></li>
+			<li>
+				<a href="">Developers</a>
+				<ul class="collapsedLinks">
+					<li><a href="">Portal</a></li>
+					<li><a href="">Porta345323l</a></li>
+					<li><a href="">Por53tal</a></li>
+					<li><a href="">Portal</a></li>
+					<li><a href="">Portal</a></li>
+					<li><a href="">Portal</a></li>
+				</ul>
+			</li>
 		</ul>
 	</div>
 	<!-- This is the main body-->
@@ -48,9 +78,10 @@
 		display: flex;
 		list-style-type: none;
 		float: right;
-		> li {
+		li {
 			padding: 0px;
 			a {
+				display:block;
 				color: rgb(0, 0, 0);
 				text-decoration: none;
 				background-color: #97d296;
@@ -67,7 +98,16 @@
 		}
 	}
 	.collapsedLinks {
+		display:list-item;
 		list-style-type: none;
+		padding: 0;
+		margin: 0;
+		li {
+			a {
+				border-top: none;
+				background-color: #bbd296;
+			}
+		}
 	}
 </style>
 
