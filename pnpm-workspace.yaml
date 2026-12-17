@@ -1,4 +1,6 @@
 packages:
   - "./*/"
 
-sharedWorkspaceLockFile: true
+engineStrict: true
+allowBuilds:
+  esbuild: true

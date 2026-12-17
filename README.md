@@ -24,3 +24,10 @@ OR run this if you are actively developing (this refreshes with your changes whi
 ```sh
 pnpm run dev
 ```
+
+## Backend
+
+Run this in the `backend` directory to start the backend server
+```sh
+pnpm start
+```
