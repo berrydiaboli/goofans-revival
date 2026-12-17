@@ -108,6 +108,10 @@
 				background-color: #bbd296;
 			}
 		}
+
+		*:not(:hover) > & {
+			display: none;
+		}
 	}
 </style>
 
