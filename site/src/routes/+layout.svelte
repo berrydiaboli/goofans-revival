@@ -90,7 +90,9 @@
 		z-index: -1;
 		width: 100%;
 		height: 100%;
-		background-color: blue;
+		background: url(../lib/assets/themes/chapter2/bg.png) no-repeat;
+		background-size:cover;
+		background-position: 0px -400px;
 	}
 	.wrapper {
 		padding-top: 50px;
