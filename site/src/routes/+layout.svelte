@@ -81,28 +81,39 @@
 <footer></footer>
 
 <style>
+	:global(:root) {
+		padding: 0;
+		margin: 0;
+		background-color: aqua;
+		background: linear-gradient(180deg,rgba(15, 187, 255, 1) 1%, rgba(153, 207, 255, 1) 33%, rgba(196, 241, 255, 1) 100%);
+		background-repeat: no-repeat;
+	}
+
 	.wrapper {
 		padding-top: 50px;
-		width: 1350px;
 		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 1020px;
 	}
 
 	.header {
 		position: relative;
-		height: 335px;
-		width: 100%;
+		height: 252px;
 		background: url(../lib/assets/themes/classic/header.png) no-repeat;
-		background-size:contain;
+		background-size: contain;
 		z-index: 5;
-		margin-bottom: -32px;
+		width: 100%;
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
 	}
 
 	.links {
-		position: absolute;
-		transform: translate(330px, 265px);
 		display: flex;
 		list-style-type: none;
-		margin-right: 25px;
+		margin-bottom: 4px;
 		li {
 			padding: 0px;
 			margin-right: 10px;
@@ -115,7 +126,7 @@
 				border-width: 2px;
 				border-color: #362d17;
 				border-style: solid;
-				padding: 10px;
+				padding: 5px 10px;
 			}
 			a:hover {
 				text-decoration: underline;
@@ -129,16 +140,19 @@
 		list-style-type: none;
 		padding: 0;
 		margin: 0;
+		position: absolute;
 		li {
 			margin: 0;
 			a {
-				border-top: none;
 				background-color: #bbd296;
 				background: linear-gradient(180deg,rgb(190, 201, 76) 0%, rgba(219, 219, 90, 1) 100%);
-			}
-			a:hover {
-				background-color: rgb(152, 178, 110);
-				background: linear-gradient(180deg,rgb(152, 178, 110) 0%, rgba(152, 178, 110) 100%);
+				*:not(:first-child) > & {
+					border-top: none;
+				}
+				&:hover {
+					background-color: rgb(152, 178, 110);
+					background: linear-gradient(180deg,rgb(152, 178, 110) 0%, rgba(152, 178, 110) 100%);
+				}
 			}
 		}
 
@@ -153,11 +167,10 @@
 		background-image: url(../lib/assets/themes/classic/border_stripes.png);
 		background-size: contain;
 		background-repeat: repeat-y;
-		margin-left: 7px;
-		margin-right: 9px;
 		z-index: 3;
+		width: 100%;
 		.page {
-			margin: 30px;
+			margin: 0px 24px;
 			border: 5px solid #362d17;
 			background-color: #c6b282;
 		}
