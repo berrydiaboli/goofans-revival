@@ -10,7 +10,7 @@
 </svelte:head>
 
 <div class="wrapper">
-	<div class="header">
+	<div id="header" class="header">
 		<ul class="links">
 			<li>
 				<a href="/">Goofans</a>
@@ -71,11 +71,12 @@
 		</ul>
 	</div>
 	<!-- This is the main body-->
-	<div class="page_borders">
+	<div id="page_borders" class="page_borders">
 		<div class="page">
-			<div class="content" style="min-height: 1500px;">{@render children()}</div>
+			<div class="content" style="min-height: 500px;">{@render children()}</div>
 		</div>
 	</div>
+	<div id="bottom" class="bottom"></div>
 </div>
 
 <footer></footer>
@@ -91,7 +92,7 @@
 		position: relative;
 		height: 335px;
 		width: 100%;
-		background: url(../lib/assets/themes/classic/header.png) no-repeat;
+		background: url(../lib/assets/themes/chapter2/header.png) no-repeat;
 		background-size:contain;
 		z-index: 5;
 		margin-bottom: -32px;
@@ -150,7 +151,7 @@
 
 	.page_borders {
 		position: relative;
-		background-image: url(../lib/assets/themes/classic/border_stripes.png);
+		background-image: url(../lib/assets/themes/chapter2/border.png);
 		background-size: contain;
 		background-repeat: repeat-y;
 		margin-left: 7px;
@@ -161,6 +162,15 @@
 			border: 5px solid #362d17;
 			background-color: #c6b282;
 		}
+	}
+
+	.bottom {
+		background: url(../lib/assets/themes/chapter2/bottom.png) no-repeat;
+		height: 335px;
+		background-size: contain;
+		margin-top: -30px;
+		margin-left: 12px;
+		width: 1324px;
 	}
 </style>
 
