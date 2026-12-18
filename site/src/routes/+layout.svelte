@@ -1,6 +1,7 @@
 <script>
 	import favicon from '#lib/assets/favicon.svg';
-
+	import theme from "#lib/modules/themes.js";
+	theme()
 	let { children } = $props();
 </script>
 
@@ -119,7 +120,6 @@
 	.links {
 		display: flex;
 		list-style-type: none;
-		margin-right: 4px;
 		li {
 			padding: 0px;
 			margin-right: 10px;
@@ -170,7 +170,7 @@
 
 	.page_borders {
 		position: relative;
-		background-image: url(../lib/assets/themes/chapter2/border.png);
+		background: url(../lib/assets/themes/chapter2/border.png);
 		background-size: contain;
 		background-repeat: repeat-y;
 		z-index: 3;
@@ -189,5 +189,3 @@
 		width: 100%;
 	}
 </style>
-
-
