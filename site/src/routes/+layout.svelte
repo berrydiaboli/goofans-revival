@@ -15,73 +15,98 @@
 			<li>
 				<a href="/">Goofans</a>
 				<ul class="collapsedLinks">
-					<li><a href="">Portal</a></li>
-					<li><a href="">Porta34523l</a></li>
-					<li><a href="">Por53tal</a></li>
-					<li><a href="">Por345tal</a></li>
+					<li><a href="/">Portal</a></li>
+					<li><a href="">Leaderboards</a></li>
+					<li><a href="">News & Updates</a></li>
+					<li><a href="https://discord.gg/6bGsMwTfRH">Goofans Discord</a></li>
+					<li><a href="http://goofans.com/">Old Goofans</a></li>
 				</ul>
 			</li>
 			<li>
 				<a href="">World of Goo</a>
 				<ul class="collapsedLinks">
-					<li><a href="">Portal</a></li>
-					<li><a href="">Porta345323l</a></li>
+					<li><a href="">Getting World of Goo</a></li>
+					<li><a href="">Levels</a></li>
+					<li><a href="">Balls</a></li>
+					<li><a href="">Easter Eggs</a></li>
+					<li><a href="">FAQ</a></li>
+					<li><a href="">Leaderboards</a></li>
 				</ul>
 			</li>
 			<li>
 				<a href="">GooTool</a>
 				<ul class="collapsedLinks">
-					<li><a href="">Portal</a></li>
-					<li><a href="">Porta345323l</a></li>
-					<li><a href="">Por53tal</a></li>
-					<li><a href="">Portal</a></li>
-					<li><a href="">Portal</a></li>
-					<li><a href="">Portal</a></li>
-					<li><a href="">Portal</a></li>
+					<li><a href="">About GooTool</a></li>
+					<li><a href="">Download Now</a></li>
+					<li><a href="">FAQ</a></li>
+					<li><a href="">Troubleshooting</a></li>
 				</ul>
 			</li>
 			<li>
 				<a href="">World of Goo Addins</a>
 				<ul class="collapsedLinks">
-					<li><a href="">Portal</a></li>
-					<li><a href="">Porta345323l</a></li>
-					<li><a href="">Por53tal</a></li>
-					<li><a href="">Portal</a></li>
+					<li><a href="">Levels</a></li>
+					<li><a href="">Level Packs</a></li>
+					<li><a href="">Chapters</a></li>
+					<li><a href="">Ball Styles (Goo Corp)</a></li>
+					<li><a href="">Ball Styles (Other)</a></li>
+					<li><a href="">Themes</a></li>
+					<li><a href="">Utilities</a></li>
+					<li><a href="">Samples</a></li>
+					<li><a href="">Other Addins</a></li>
 				</ul>
 			</li>
 			<li>
 				<a href="">Developers</a>
 				<ul class="collapsedLinks">
-					<li><a href="">Portal</a></li>
-					<li><a href="">Porta345323l</a></li>
-					<li><a href="">Por53tal</a></li>
-					<li><a href="">Portal</a></li>
-					<li><a href="">Portal</a></li>
-					<li><a href="">Portal</a></li>
+					<li><a href="">Level Editor</a></li>
+					<li><a href="">Addin File Format</a></li>
+					<li><a href="">Game File Formats</a></li>
+					<li><a href="">Image Localisation</a></li>
+					<li><a href="">Resources</a></li>
+					<li><a href="">Developer Forum</a></li>
+					<li><a href="">Developer FAQ</a></li>
 				</ul>
 			</li>
 		</ul>
 	</div>
 	<!-- This is the main body-->
-	<div style="min-height: 1500px;" class="body">{@render children()}</div>
+	<div class="page_borders">
+		<div class="page">
+			<div class="content" style="min-height: 1500px;">{@render children()}</div>
+		</div>
+	</div>
 </div>
 
 <footer></footer>
 
 <style>
 	.wrapper {
-		background-color: rgb(154, 211, 227);
-		width: 80%;
+		padding-top: 50px;
+		width: 1350px;
 		margin: 0 auto;
 	}
+
+	.header {
+		position: relative;
+		height: 335px;
+		width: 100%;
+		background: url(../lib/assets/themes/classic/header.png) no-repeat;
+		background-size:contain;
+		z-index: 5;
+		margin-bottom: -32px;
+	}
+
 	.links {
+		position: absolute;
+		transform: translate(330px, 265px);
 		display: flex;
 		list-style-type: none;
-		float: right;
-		
+		margin-right: 25px;
 		li {
 			padding: 0px;
 			margin-right: 10px;
+			z-index: 5;
 			a {
 				display:block;
 				color: rgb(0, 0, 0);
@@ -93,7 +118,6 @@
 				padding: 10px;
 			}
 			a:hover {
-				color: rgb(0, 0, 0);
 				text-decoration: underline;
 				background-color: rgb(122, 170, 121);
 				background: linear-gradient(180deg,rgb(132, 182, 131) 0%, rgb(132, 182, 131) 100%);
@@ -121,6 +145,21 @@
 		*:not(:hover) + &:not(:hover) {
 			visibility: hidden;
 			height: 0;
+		}
+	}
+
+	.page_borders {
+		position: relative;
+		background-image: url(../lib/assets/themes/classic/border_stripes.png);
+		background-size: contain;
+		background-repeat: repeat-y;
+		margin-left: 7px;
+		margin-right: 9px;
+		z-index: 3;
+		.page {
+			margin: 30px;
+			border: 5px solid #362d17;
+			background-color: #c6b282;
 		}
 	}
 </style>
