@@ -1,8 +1,27 @@
 <script>
 	import favicon from '#lib/assets/favicon.svg';
-	import theme from "#lib/modules/themes.js";
+
+    import GooFansInstance from "#lib/modules/goofans-instance.js";
+    import { onMount } from "svelte";
+
+	import {theme} from "#lib/modules/themes.js";
 	theme()
+
 	let { children } = $props();
+
+	/** @type {import('@goofans/api').default?} */
+    let instance = null;
+	let username = $state(null);
+
+    onMount(async () => {
+        try {
+            instance = await GooFansInstance();
+			if (!instance.sessionId) cookieStore.delete('sessionId');
+			else {
+				username = (await instance.getMyInfo()).username;
+			}
+        } catch (e) {}
+    });
 </script>
 
 
@@ -70,6 +89,14 @@
 					</ul>
 				</li>
 			</ul>
+			<div class="account">
+				{#if username}
+					<span>{username}</span>
+				{:else}
+					<a href="/login">Login</a>
+					<a href="/signup">Signup</a>
+				{/if}
+			</div>
 		</div>
 		<!-- This is the main body-->
 		<div id="page_borders" class="page_borders">
@@ -179,6 +206,16 @@
 			margin: 0px 24px;
 			border: 5px solid #362d17;
 			background-color: #c6b282;
+		}
+	}
+
+	.account {
+		color: #fff;
+		position: absolute;
+		right: 40px;
+		bottom: 24px;
+		a {
+			color: #fff;
 		}
 	}
 

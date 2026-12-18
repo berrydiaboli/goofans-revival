@@ -2,8 +2,9 @@
     import GooFansInstance from "#lib/modules/goofans-instance.js";
     import { onMount } from "svelte";
 
-    let status = $state("Waiting...");
+    /** @type {import('@goofans/api').default?} */
     let instance = null;
+    let status = $state("Waiting...");
 
     onMount(async () => {
         try {
