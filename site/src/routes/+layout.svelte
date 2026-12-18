@@ -96,26 +96,30 @@
 	}
 	.wrapper {
 		padding-top: 50px;
-		width: 1350px;
 		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 1020px;
 	}
 
 	.header {
 		position: relative;
-		height: 335px;
+		height: 252px;
 		width: 100%;
 		background: url(../lib/assets/themes/chapter2/header.png) no-repeat;
 		background-size:contain;
 		z-index: 5;
-		margin-bottom: -32px;
+		width: 100%;
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
 	}
 
 	.links {
-		position: absolute;
 		display: flex;
 		list-style-type: none;
-		margin-right: 25px;
-		transform: translate(315px,265px);
+		margin-right: 4px;
 		li {
 			padding: 0px;
 			margin-right: 10px;
@@ -128,7 +132,7 @@
 				border-width: 2px;
 				border-color: #362d17;
 				border-style: solid;
-				padding: 10px;
+				padding: 5px 10px;
 			}
 			a:hover {
 				text-decoration: underline;
@@ -142,16 +146,19 @@
 		list-style-type: none;
 		padding: 0;
 		margin: 0;
+		position: absolute;
 		li {
 			margin: 0;
 			a {
-				border-top: none;
 				background-color: #bbd296;
 				background: linear-gradient(180deg,rgb(190, 201, 76) 0%, rgba(219, 219, 90, 1) 100%);
-			}
-			a:hover {
-				background-color: rgb(152, 178, 110);
-				background: linear-gradient(180deg,rgb(152, 178, 110) 0%, rgba(152, 178, 110) 100%);
+				*:not(:first-child) > & {
+					border-top: none;
+				}
+				&:hover {
+					background-color: rgb(152, 178, 110);
+					background: linear-gradient(180deg,rgb(152, 178, 110) 0%, rgba(152, 178, 110) 100%);
+				}
 			}
 		}
 
@@ -166,11 +173,10 @@
 		background-image: url(../lib/assets/themes/chapter2/border.png);
 		background-size: contain;
 		background-repeat: repeat-y;
-		margin-left: 7px;
-		margin-right: 9px;
 		z-index: 3;
+		width: 100%;
 		.page {
-			margin: 30px;
+			margin: 0px 24px;
 			border: 5px solid #362d17;
 			background-color: #c6b282;
 		}
@@ -180,9 +186,7 @@
 		background: url(../lib/assets/themes/chapter2/bottom.png) no-repeat;
 		height: 335px;
 		background-size: contain;
-		margin-top: -30px;
-		margin-left: 12px;
-		width: 1324px;
+		width: 100%;
 	}
 </style>
 

@@ -7,15 +7,16 @@ Revival of the goofans.com site for the community
 You will need:
 - [node.js](https://nodejs.org/)
 - [pnpm](https://pnpm.io/)
+- [PostgreSQL](https://www.postgresql.org/) (for backend only)
 
-Run this in the root of the project to install the required modules
+Run this in the root of the project to install the required modules.
 ```sh
 pnpm ci
 ```
 
 ## Frontend
 
-Run this in the `site` directory to start the frontend server
+Run this in the `site` directory to start the frontend server.
 ```sh
 pnpm run preview
 ```
@@ -27,7 +28,7 @@ pnpm run dev
 
 ## Backend
 
-Run this in the `backend` directory to start the backend server
+Run this in the `backend` directory to start the backend server. Before running make sure you have a postgres database set up.
 ```sh
 pnpm start
 ```

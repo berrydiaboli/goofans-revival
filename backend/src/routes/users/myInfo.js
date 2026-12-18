@@ -1,0 +1,15 @@
+export default function ({ app, db }) {
+    app.get('/users/myInfo', async (req, res) => {
+        const sessionId = req.cookies?.sessionId;
+        const session = sessionId ? await db.getSession(sessionId) : null;
+
+        if (!session) {
+            res.status(401).json({ error: 'Not logged in' });
+            return;
+        }
+
+        res.status(200).json({
+            username: session.username
+        });
+    });
+}
