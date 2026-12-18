@@ -1,0 +1,23 @@
+export default function ({ app, db }) {
+    app.post('/auth/login', async (req, res) => {
+        if (
+            !req.body || !req.body.username || !req.body.password
+        ) {
+            res.status(400).json({error: "Invalid parameters"});
+            return;
+        }
+
+        const session = await db.login(req.body.username, req.body.password);
+        if (!session) {
+            res.status(401).json({error: "Invalid username or password"});
+            return;
+        }
+
+        res.cookie('sessionId', session.sessionId, {
+            sameSite: 'lax',
+            expires: new Date(session.expiresAt),
+            path: '/'
+        });
+        res.status(200).json(session);
+    });
+}
