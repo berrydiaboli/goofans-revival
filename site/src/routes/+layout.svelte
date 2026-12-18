@@ -4,8 +4,7 @@
     import GooFansInstance from "#lib/modules/goofans-instance.js";
     import { onMount } from "svelte";
 
-	import {theme} from "#lib/modules/themes.js";
-	theme()
+	import { theme } from "#lib/modules/themes.js";
 
 	let { children } = $props();
 
@@ -14,6 +13,8 @@
 	let username = $state(null);
 
     onMount(async () => {
+		theme();
+
         try {
             instance = await GooFansInstance();
 			if (!instance.sessionId) cookieStore.delete('sessionId');
