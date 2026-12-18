@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "pnpm run migrate && node src/index.js",
-    "migrate": "node --env-file=.env ./node_modules/node-pg-migrate/bin/node-pg-migrate.js up"
+    "migrate": "node --env-file=.env ../node_modules/node-pg-migrate/bin/node-pg-migrate.js up"
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",
