@@ -8,114 +8,112 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
-
-<div class="wrapper">
-	<div id="header" class="header">
-		<ul class="links">
-			<li>
-				<a href="/">Goofans</a>
-				<ul class="collapsedLinks">
-					<li><a href="/">Portal</a></li>
-					<li><a href="">Leaderboards</a></li>
-					<li><a href="">News & Updates</a></li>
-					<li><a href="https://discord.gg/6bGsMwTfRH">Goofans Discord</a></li>
-					<li><a href="http://goofans.com/">Old Goofans</a></li>
-				</ul>
-			</li>
-			<li>
-				<a href="">World of Goo</a>
-				<ul class="collapsedLinks">
-					<li><a href="">Getting World of Goo</a></li>
-					<li><a href="">Levels</a></li>
-					<li><a href="">Balls</a></li>
-					<li><a href="">Easter Eggs</a></li>
-					<li><a href="">FAQ</a></li>
-					<li><a href="">Leaderboards</a></li>
-				</ul>
-			</li>
-			<li>
-				<a href="">GooTool</a>
-				<ul class="collapsedLinks">
-					<li><a href="">About GooTool</a></li>
-					<li><a href="">Download Now</a></li>
-					<li><a href="">FAQ</a></li>
-					<li><a href="">Troubleshooting</a></li>
-				</ul>
-			</li>
-			<li>
-				<a href="">World of Goo Addins</a>
-				<ul class="collapsedLinks">
-					<li><a href="">Levels</a></li>
-					<li><a href="">Level Packs</a></li>
-					<li><a href="">Chapters</a></li>
-					<li><a href="">Ball Styles (Goo Corp)</a></li>
-					<li><a href="">Ball Styles (Other)</a></li>
-					<li><a href="">Themes</a></li>
-					<li><a href="">Utilities</a></li>
-					<li><a href="">Samples</a></li>
-					<li><a href="">Other Addins</a></li>
-				</ul>
-			</li>
-			<li>
-				<a href="">Developers</a>
-				<ul class="collapsedLinks">
-					<li><a href="">Level Editor</a></li>
-					<li><a href="">Addin File Format</a></li>
-					<li><a href="">Game File Formats</a></li>
-					<li><a href="">Image Localisation</a></li>
-					<li><a href="">Resources</a></li>
-					<li><a href="">Developer Forum</a></li>
-					<li><a href="">Developer FAQ</a></li>
-				</ul>
-			</li>
-		</ul>
-	</div>
-	<!-- This is the main body-->
-	<div id="page_borders" class="page_borders">
-		<div class="page">
-			<div class="content" style="min-height: 500px;">{@render children()}</div>
+<div class="background"></div>
+	<div class="wrapper">
+		<div id="header" class="header">
+			<ul class="links">
+				<li>
+					<a href="/">Goofans</a>
+					<ul class="collapsedLinks">
+						<li><a href="/">Portal</a></li>
+						<li><a href="">Leaderboards</a></li>
+						<li><a href="">News & Updates</a></li>
+						<li><a href="https://discord.gg/6bGsMwTfRH">Goofans Discord</a></li>
+						<li><a href="http://goofans.com/">Old Goofans</a></li>
+					</ul>
+				</li>
+				<li>
+					<a href="">World of Goo</a>
+					<ul class="collapsedLinks">
+						<li><a href="">Getting World of Goo</a></li>
+						<li><a href="">Levels</a></li>
+						<li><a href="">Balls</a></li>
+						<li><a href="">Easter Eggs</a></li>
+						<li><a href="">FAQ</a></li>
+						<li><a href="">Leaderboards</a></li>
+					</ul>
+				</li>
+				<li>
+					<a href="">GooTool</a>
+					<ul class="collapsedLinks">
+						<li><a href="">About GooTool</a></li>
+						<li><a href="">Download Now</a></li>
+						<li><a href="">FAQ</a></li>
+						<li><a href="">Troubleshooting</a></li>
+					</ul>
+				</li>
+				<li>
+					<a href="">World of Goo Addins</a>
+					<ul class="collapsedLinks">
+						<li><a href="">Levels</a></li>
+						<li><a href="">Level Packs</a></li>
+						<li><a href="">Chapters</a></li>
+						<li><a href="">Ball Styles (Goo Corp)</a></li>
+						<li><a href="">Ball Styles (Other)</a></li>
+						<li><a href="">Themes</a></li>
+						<li><a href="">Utilities</a></li>
+						<li><a href="">Samples</a></li>
+						<li><a href="">Other Addins</a></li>
+					</ul>
+				</li>
+				<li>
+					<a href="">Developers</a>
+					<ul class="collapsedLinks">
+						<li><a href="">Level Editor</a></li>
+						<li><a href="">Addin File Format</a></li>
+						<li><a href="">Game File Formats</a></li>
+						<li><a href="">Image Localisation</a></li>
+						<li><a href="">Resources</a></li>
+						<li><a href="">Developer Forum</a></li>
+						<li><a href="">Developer FAQ</a></li>
+					</ul>
+				</li>
+			</ul>
 		</div>
+		<!-- This is the main body-->
+		<div id="page_borders" class="page_borders">
+			<div class="page">
+				<div class="content" style="min-height: 500px;">{@render children()}</div>
+			</div>
+		</div>
+		<div id="bottom" class="bottom"></div>
 	</div>
-	<div id="bottom" class="bottom"></div>
-</div>
 
 <footer></footer>
 
 <style>
-	:global(:root) {
-		padding: 0;
-		margin: 0;
-		background-color: aqua;
-		background: linear-gradient(180deg,rgba(15, 187, 255, 1) 1%, rgba(153, 207, 255, 1) 33%, rgba(196, 241, 255, 1) 100%);
-		background-repeat: no-repeat;
-	}
 
+	.background {
+		left: 0;
+		top: 0;
+		position: fixed;
+		z-index: -1;
+		width: 100%;
+		height: 100%;
+		background-color: blue;
+	}
 	.wrapper {
 		padding-top: 50px;
+		width: 1350px;
 		margin: 0 auto;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		width: 1020px;
 	}
 
 	.header {
 		position: relative;
 		height: 335px;
 		width: 100%;
-		background: url(../lib/assets/themes/classic/header.png) no-repeat;
+		background: url(../lib/assets/themes/chapter2/header.png) no-repeat;
 		background-size:contain;
 		z-index: 5;
-		width: 100%;
-		display: flex;
-		align-items: flex-end;
-		justify-content: center;
+		margin-bottom: -32px;
 	}
 
 	.links {
+		position: absolute;
 		display: flex;
 		list-style-type: none;
-		margin-bottom: 4px;
+		margin-right: 25px;
+		transform: translate(315px,265px);
 		li {
 			padding: 0px;
 			margin-right: 10px;
@@ -128,7 +126,7 @@
 				border-width: 2px;
 				border-color: #362d17;
 				border-style: solid;
-				padding: 5px 10px;
+				padding: 10px;
 			}
 			a:hover {
 				text-decoration: underline;
@@ -142,19 +140,16 @@
 		list-style-type: none;
 		padding: 0;
 		margin: 0;
-		position: absolute;
 		li {
 			margin: 0;
 			a {
+				border-top: none;
 				background-color: #bbd296;
 				background: linear-gradient(180deg,rgb(190, 201, 76) 0%, rgba(219, 219, 90, 1) 100%);
-				*:not(:first-child) > & {
-					border-top: none;
-				}
-				&:hover {
-					background-color: rgb(152, 178, 110);
-					background: linear-gradient(180deg,rgb(152, 178, 110) 0%, rgba(152, 178, 110) 100%);
-				}
+			}
+			a:hover {
+				background-color: rgb(152, 178, 110);
+				background: linear-gradient(180deg,rgb(152, 178, 110) 0%, rgba(152, 178, 110) 100%);
 			}
 		}
 
@@ -169,10 +164,11 @@
 		background-image: url(../lib/assets/themes/chapter2/border.png);
 		background-size: contain;
 		background-repeat: repeat-y;
+		margin-left: 7px;
+		margin-right: 9px;
 		z-index: 3;
-		width: 100%;
 		.page {
-			margin: 0px 24px;
+			margin: 30px;
 			border: 5px solid #362d17;
 			background-color: #c6b282;
 		}
