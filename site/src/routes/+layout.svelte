@@ -29,7 +29,7 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
-<div class="background"></div>
+<div id="bg" class="background"></div>
 	<div class="wrapper">
 		<div id="header" class="header">
 			<ul class="links">
@@ -90,14 +90,16 @@
 					</ul>
 				</li>
 			</ul>
-			<div class="account">
-				{#if username}
-					<span>{username}</span>
-				{:else}
-					<a href="/login">Login</a>
-					<a href="/signup">Signup</a>
-				{/if}
-			</div>
+			<ul>
+				<li class="account">
+					{#if username}
+						<span>{username}</span>
+					{:else}
+						<a href="/login">Login</a>
+						<a href="/signup">Signup</a>
+					{/if}
+				</li>
+			</ul>
 		</div>
 		<!-- This is the main body-->
 		<div id="page_borders" class="page_borders">
@@ -111,7 +113,16 @@
 <footer></footer>
 
 <style>
+	@font-face {
+		font-family: SignPainter;
+		src: url(../lib/assets/fonts/TCCEB.TTF)
+	}
 
+	* {
+				font-family: SignPainter;
+	}
+
+	/* Background OBV! */
 	.background {
 		left: 0;
 		top: 0;
@@ -123,6 +134,7 @@
 		background-size:cover;
 		background-position: 0px -400px;
 	}
+	/* This is what keeps everything together */
 	.wrapper {
 		padding-top: 50px;
 		margin: 0 auto;
@@ -139,7 +151,6 @@
 		background: url(../lib/assets/themes/chapter2/header.png) no-repeat;
 		background-size:contain;
 		z-index: 5;
-		width: 100%;
 		display: flex;
 		align-items: flex-end;
 		justify-content: center;
@@ -150,7 +161,7 @@
 		list-style-type: none;
 		li {
 			padding: 0px;
-			margin-right: 10px;
+			margin-right: 5px;
 			z-index: 5;
 			a {
 				display:block;
@@ -160,6 +171,7 @@
 				border-width: 2px;
 				border-color: #362d17;
 				border-style: solid;
+				border-radius: 10px;
 				padding: 5px 10px;
 			}
 			a:hover {
@@ -195,11 +207,26 @@
 			height: 0;
 		}
 	}
-
+	.account {
+		list-style-type: none;
+		padding: 0px;
+		z-index: 5;
+		a {
+			color: rgb(0, 0, 0);
+			text-decoration: none;
+			background: linear-gradient(180deg,rgb(90, 135, 219) 0%, rgb(125, 123, 255) 100%);
+			border-width: 2px;
+			border-color: #362d17;
+			border-style: solid;
+			padding: 5px 10px;
+		}
+		a:hover {
+			background: linear-gradient(180deg,rgb(70, 108, 178) 0%, rgb(59, 58, 150) 100%);
+		}
+	}
 	.page_borders {
 		position: relative;
 		background: url(../lib/assets/themes/chapter2/border.png);
-		background-size: contain;
 		background-repeat: repeat-y;
 		z-index: 3;
 		width: 100%;
@@ -224,6 +251,6 @@
 		background: url(../lib/assets/themes/chapter2/bottom.png) no-repeat;
 		height: 335px;
 		background-size: contain;
-		width: 100%;
+		width: calc(100% - 18px);
 	}
 </style>

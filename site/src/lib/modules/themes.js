@@ -2,12 +2,22 @@ export function theme() {
     const headerIMG = document.getElementById(`header`)
     const bodyIMG = document.getElementById(`page_borders`)
     const footerIMG = document.getElementById(`bottom`)
+    const bgIMG = document.getElementById(`bg`)
 
-    const themeNames = [
+    var themeNum = 1
+
+    const themeStyleName = [
         `classic`,
         `chapter2`,
     ]
 
-    headerIMG.style.background = `url(../lib/assets/themes/${themeNames[1]}/header.png) no-repeat;`
-    return
+    const themeStyleBackground = [
+        `-moz-linear-gradient(top,#5a53f2,#8393d8 10%,#8393d8)`, //Goofans Classic
+        `url(/src/lib/assets/themes/chapter2/bg.png)`, //Chapter 2
+    ]
+    // `url(../lib/assets/themes/${themeStyle[0]}/header.png) no-repeat`
+    headerIMG.style.background = `url(/src/lib/assets/themes/${themeStyleName[themeNum]}/header.png) no-repeat`
+    bodyIMG.style.background = `url(/src/lib/assets/themes/${themeStyleName[themeNum]}/border.png) repeat-y`
+    footerIMG.style.background = `url(/src/lib/assets/themes/${themeStyleName[themeNum]}/bottom.png) no-repeat`
+    bgIMG.style.background = themeStyleBackground[themeNum]
 }

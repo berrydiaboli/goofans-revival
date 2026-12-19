@@ -31,14 +31,47 @@
     }
 </script>
 
-<h1>Login</h1>
-<input type="text" bind:value={username} /><br />
-<input type="password" bind:value={password} /><br />
-<input type="password" bind:value={passwordConfirm} /><br />
-<button onclick={signup}>Login</button><br />
-<span class="error">{error}</span>
+<div class="forum">
+    <h1>Use the signpainter to sign the fuck up! -The SignPainter</h1>
+    <div class="input">
+        <label>Username <input type="text" bind:value={username}/></label>
+        <label>Password <input type="password" bind:value={password}/></label>
+        <label>Repeat Password <input type="password" bind:value={passwordConfirm}/></label>
+    </div>
+    <button onclick={signup}>Login</button>
+    <span class="error">{error}</span>
+</div>
 
 <style>
+    .forum {
+        background-color: rgb(203, 204, 204);
+        width: 70%;
+        margin: 0 auto;
+
+        .input {
+            display:contents;
+            justify-content: center;
+            align-items: center;
+
+            label {
+                display:flex;
+                background-color: rgba(119, 119, 119, 0.677);
+                padding: 10px;
+                font-size: larger;
+                input {
+                    margin-left: 10px;
+                }
+            }
+        }
+
+        button {
+            float: right;
+            width: 100px;
+            height: 50px;
+            font-family: SignPainter;
+            font-size: x-large;
+        }
+    }
     .error {
         color: #f00;
     }
