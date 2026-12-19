@@ -4,7 +4,8 @@
     import GooFansInstance from "#lib/modules/goofans-instance.js";
     import { onMount } from "svelte";
 
-	import { theme } from "#lib/modules/themes.js";
+	import { themes } from "#lib/modules/themes.js";
+	const theme = $state('classic');
 
 	let { children } = $props();
 
@@ -13,9 +14,7 @@
 	let userinfo = $state(null);
 
     onMount(async () => {
-		theme();
-
-        try {
+		try {
             instance = await GooFansInstance();
 			window.instance = instance;
 			if (!instance.sessionId) cookieStore.delete('sessionId');
@@ -34,9 +33,9 @@
 	<meta name="theme-color" content="#333333" />
 </svelte:head>
 
-<div id="bg" class="background"></div>
+<div id="bg" class="background" style:background-image={themes.get(theme).backgroundStyle}></div>
 	<div class="wrapper">
-		<div id="header" class="header">
+		<div id="header" class="header" style:background-image="url(/src/lib/assets/themes/{theme}/header.png)">
 			<ul class="links">
 				<li>
 					<a href="/">Goofans</a>
@@ -107,12 +106,12 @@
 			</ul>
 		</div>
 		<!-- This is the main body-->
-		<div id="page_borders" class="page_borders">
+		<div id="pageBorders" class="pageBorders" style:background-image="url(/src/lib/assets/themes/{theme}/border.png)">
 			<div class="page">
 				<div class="content" style="min-height: 500px;">{@render children()}</div>
 			</div>
 		</div>
-		<div id="bottom" class="bottom"></div>
+		<div id="bottom" class="bottom" style:background-image="url(/src/lib/assets/themes/{theme}/bottom.png)"></div>
 	</div>
 
 <footer></footer>
@@ -135,9 +134,9 @@
 		z-index: -1;
 		width: 100%;
 		height: 100%;
-		background: url(../lib/assets/themes/chapter2/bg.png) no-repeat;
-		background-size:cover;
-		background-position: 0px -400px;
+		background-repeat: no-repeat;
+		background-position: center;
+		background-size: cover;
 	}
 	/* This is what keeps everything together */
 	.wrapper {
@@ -153,8 +152,8 @@
 		position: relative;
 		height: 252px;
 		width: 100%;
-		background: url(../lib/assets/themes/chapter2/header.png) no-repeat;
-		background-size:contain;
+		background-repeat: no-repeat;
+		background-size: contain;
 		z-index: 5;
 		display: flex;
 		align-items: flex-end;
@@ -231,9 +230,8 @@
 			background: linear-gradient(180deg,rgb(70, 108, 178) 0%, rgb(59, 58, 150) 100%);
 		}
 	}
-	.page_borders {
+	.pageBorders {
 		position: relative;
-		background: url(../lib/assets/themes/chapter2/border.png);
 		background-repeat: repeat-y;
 		z-index: 3;
 		width: 100%;
@@ -245,9 +243,9 @@
 	}
 
 	.bottom {
-		background: url(../lib/assets/themes/chapter2/bottom.png) no-repeat;
+		background-repeat: no-repeat;
 		height: 335px;
 		background-size: contain;
-		width: calc(100% - 18px);
+		width: 100%;
 	}
 </style>

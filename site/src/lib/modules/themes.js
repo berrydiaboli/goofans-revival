@@ -1,3 +1,18 @@
+/**
+ * @typedef {Object} Theme
+ * @property {string} backgroundStyle
+ */
+
+/** @type {Map<string, Theme>} */
+export const themes = new Map([
+    ['classic', {
+        backgroundStyle: 'linear-gradient(to bottom, #5a53f2, #8393d8)'
+    }],
+    ['chapter2', {
+        backgroundStyle: `url(${(await import('#lib/assets/themes/chapter2/bg.png')).default})`
+    }]
+]);
+
 export function theme() {
     const headerIMG = document.getElementById(`header`)
     const bodyIMG = document.getElementById(`page_borders`)
