@@ -19,13 +19,7 @@ export default class GooFans {
         const instance = new GooFans(url);
         if (!(await instance.status()).ok) throw "Server is unavailable";
 
-        if (sessionId) {
-            try {
-                await instance.getMyInfo();
-                instance.sessionId = sessionId;
-            } catch (e) {/* do literally nothing */}
-        }
-
+        instance.sessionId = sessionId;
         return instance;
     }
 

@@ -49,6 +49,9 @@ importers:
       '@goofans/api':
         specifier: workspace:*
         version: link:../api
+      '@goofans/shared':
+        specifier: workspace:*
+        version: link:../shared
     devDependencies:
       '@sveltejs/adapter-node':
         specifier: ^6.0.2

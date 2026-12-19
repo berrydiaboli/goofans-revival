@@ -14,7 +14,8 @@
 		"prepare": "svelte-kit sync || echo ''"
 	},
 	"dependencies": {
-		"@goofans/api": "workspace:*"
+		"@goofans/api": "workspace:*",
+		"@goofans/shared": "workspace:*"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-node": "^6.0.2",

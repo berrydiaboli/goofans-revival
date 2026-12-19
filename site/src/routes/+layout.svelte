@@ -10,7 +10,6 @@
 
 	/** @type {import('@goofans/api').default?} */
     let instance = null;
-	/** @type {any?} */
 	let userinfo = $state(null);
 
     onMount(async () => {
@@ -19,9 +18,7 @@
         try {
             instance = await GooFansInstance();
 			if (!instance.sessionId) cookieStore.delete('sessionId');
-			else {
-				userinfo = (await instance.getMyInfo());
-			}
+			else userinfo = await instance.getMyInfo();
         } catch (e) {}
     });
 </script>

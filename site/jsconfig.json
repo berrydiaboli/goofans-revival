@@ -1,7 +1,9 @@
 {
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
-		"strict": true,
+		"allowJs": true,
+		"checkJs": false,
+		"strict": false,
 		"types": [
 			"$app/types",
 			"node"

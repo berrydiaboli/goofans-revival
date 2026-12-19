@@ -1,20 +1,103 @@
 <script>
     import { User } from '@goofans/api';
     import { BACKEND_URL } from '$app/env/public';
+    import { onMount } from 'svelte';
+    import GooFansInstance from '#lib/modules/goofans-instance.js';
+    import { validAvatarMimes } from '@goofans/shared';
 
-    // @ts-ignore
     const { data } = $props();
     const user = $derived(new User(data.user));
+    let avatarURL = $state(`${BACKEND_URL}/users/getAvatar?userId=${user.id}`);
+
+    /** @type {import('@goofans/api').default?} */
+    let instance = null;
+	let userinfo = $state(null);
+    onMount(async () => {
+        try {
+            instance = await GooFansInstance();
+            if (instance.sessionId) userinfo = await instance.getMyInfo();
+        } catch (e) {}
+    });
+
+    async function uploadAvatar() {
+        /** @type {File?} */
+        const image = await new Promise((resolve) => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = validAvatarMimes.values().toArray().join(',');
+            input.onchange = () => resolve(input.files?.[0] ?? null);
+            input.click();
+        });
+        if (!image) return;
+
+        await instance?.setAvatar(image);
+
+        const reader = new FileReader();
+        reader.addEventListener('load', () => avatarURL = reader.result);
+        reader.readAsDataURL(image);
+    }
 </script>
 
 <svelte:head>
     <title>GooFans - {user.username}</title>
   	<meta property="og:title" content="jwklong" />
   	<meta property="og:description" content={user.bio} />
-  	<meta property="og:image" content="{BACKEND_URL}/users/getAvatar?userId={user.id}" />
+  	<meta property="og:image" content={avatarURL} />
     <meta property="og:image:width" content="256" />
     <meta property="og:image:height" content="256" />
 </svelte:head>
 
-<h1>{user.username}</h1>
-<img alt={user.username} src="{BACKEND_URL}/users/getAvatar?userId={user.id}" />
+<div class="header">
+    <img class="avatar" alt={user.username} src={avatarURL} />
+    {#if userinfo && userinfo.id === user.id}
+        <!-- svelte-ignore a11y_interactive_supports_focus -->
+        <!-- svelte-ignore a11y_click_events_have_key_events -->
+        <div class="upload" role="button" onclick={uploadAvatar}>Upload</div>
+    {/if}
+    <div>
+        <h1>{user.username}</h1>
+        <p>{user.bio}</p>
+    </div>
+</div>
+
+<style>
+    .header {
+        padding: 16px;
+        display: flex;
+        gap: 16px;
+
+        .avatar {
+            width: 128px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        .upload {
+            position: absolute;
+            width: 128px;
+            aspect-ratio: 1;
+            backdrop-filter: brightness(0.5) blur(8px);
+            border-radius: 8px;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            opacity: 0;
+            transition: opacity 0.2s;
+            user-select: none;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+    }
+</style>
