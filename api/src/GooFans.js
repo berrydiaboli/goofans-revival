@@ -94,6 +94,6 @@ export default class GooFans {
     }
 
     async getMyInfo() {
-        return await this.#request('/users/myInfo');
+        return await this.#request('/users/me/info');
     }
 }

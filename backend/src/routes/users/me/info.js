@@ -1,5 +1,5 @@
 export default function ({ app, db }) {
-    app.get('/users/myInfo', async (req, res) => {
+    app.get('/users/me/info', async (req, res) => {
         const sessionId = req.cookies?.sessionId;
         const session = sessionId ? await db.getSession(sessionId) : null;
 

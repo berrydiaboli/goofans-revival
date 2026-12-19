@@ -62,7 +62,7 @@ logs the user out & clears sessionId cookie
 
 returns 204 regardless if sessionId was valid or not
 
-## `GET /users/myInfo`
+## `GET /users/me/info`
 returns info of the current user
 
 ```js
