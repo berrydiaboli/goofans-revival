@@ -1,5 +1,8 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 import pg from 'pg';
+import * as Minio from "minio";
 
 /**
  * @typedef {Object} UserObject
@@ -7,6 +10,8 @@ import pg from 'pg';
  * @property {string} username
  * @property {boolean} isAdmin
  * @property {number} creationDate
+ * @property {string} bio
+ * @property {string?} country
  */
 
 /**
@@ -32,10 +37,35 @@ function comparePassword(password, hash) {
 }
 
 const sessionTimeoutHours = Number(process.env.SESSION_TIMEOUT_HOURS ?? 168);
+const bucket = process.env.MINIO_BUCKET;
 
 export default class Database {
     constructor() {
         this.pool = new pg.Pool({connectionString: process.env.DATABASE_URL});
+
+        const minioURL = new URL(process.env.MINIO_ENDPOINT)
+        this.minio = new Minio.Client({
+            endPoint: minioURL.hostname,
+            port: minioURL.port ? Number(minioURL.port) : (minioURL.protocol === 'https:' ? 443 : 80),
+            useSSL: minioURL.protocol === 'https:',
+            accessKey: process.env.MINIO_ACCESS_KEY_ID,
+            secretKey: process.env.MINIO_SECRET_ACCESS_KEY
+        });
+    }
+
+    /**
+     * @param {string} object 
+     * @returns {Buffer}
+     */
+    async #readFromBucket(object) {
+        const stream = await this.minio.getObject(bucket, object);
+        const chunks = [];
+
+        return new Promise((resolve, reject) => {
+            stream.on("data", (chunk) => chunks.push(Buffer.from(chunk)));
+            stream.on("end", () => resolve(Buffer.concat(chunks)));
+            stream.on("error", reject);
+        });
     }
 
     /** 
@@ -74,7 +104,7 @@ export default class Database {
      */
     async getUserById(id) {
         const row = (await this.pool.query(`
-            SELECT id, username, is_admin, creation_date
+            SELECT id, username, is_admin, creation_date, bio, country
             FROM users
             WHERE id = $1
         `, [id])).rows[0];
@@ -83,7 +113,9 @@ export default class Database {
             id: row.id,
             username: row.username,
             isAdmin: row.is_admin,
-            creationDate: Number(row.creation_date)
+            creationDate: Number(row.creation_date),
+            bio: row.bio,
+            country: row.country ?? null
         } : null;
     }
     
@@ -167,6 +199,42 @@ export default class Database {
     async deleteSession(sessionId) {
         const res = await this.pool.query('DELETE FROM sessions WHERE id = $1', [sessionId]);
         return (res.rowCount ?? 0) > 0;
+    }
+
+    /**
+     * @param {string} userId
+     * @param {Buffer} buffer
+     * @param {string} contentType
+     */
+    async setAvatar(userId, buffer, contentType) {
+        await this.minio.putObject(bucket, `avatars/${userId}`, buffer, buffer.length, {
+            'Content-Type': contentType,
+        });
+    }
+    
+    /**
+     * @param {string} userId
+     * @returns {{avatar: Buffer, contentType: string}}
+     */
+    async getAvatar(userId) {
+        const key = `avatars/${userId}`;
+        try {
+            const stat = await this.minio.statObject(bucket, key);
+            const avatar = await this.#readFromBucket(key);
+
+            return {
+                avatar,
+                contentType: stat.metaData?.['content-type'] ?? 'application/octet-stream',
+            };
+        } catch (e) {
+            if (e?.code === 'NotFound' || e?.code === 'NoSuchKey') {
+                return {
+                    avatar: await fs.readFile(path.join(import.meta.dirname, './assets/defaultAvatar.png')),
+                    contentType: 'image/png',
+                };
+            }
+            throw e;
+        }
     }
 
     async close() {

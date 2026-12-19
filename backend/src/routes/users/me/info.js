@@ -9,7 +9,9 @@ export default function ({ app, db }) {
         }
 
         res.status(200).json({
-            username: session.username
+            id: session.id,
+            username: session.username,
+            country: session.country
         });
     });
 }

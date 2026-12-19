@@ -10,7 +10,8 @@
 
 	/** @type {import('@goofans/api').default?} */
     let instance = null;
-	let username = $state(null);
+	/** @type {any?} */
+	let userinfo = $state(null);
 
     onMount(async () => {
 		theme();
@@ -19,7 +20,7 @@
             instance = await GooFansInstance();
 			if (!instance.sessionId) cookieStore.delete('sessionId');
 			else {
-				username = (await instance.getMyInfo()).username;
+				userinfo = (await instance.getMyInfo());
 			}
         } catch (e) {}
     });
@@ -27,8 +28,14 @@
 
 
 <svelte:head>
+	<title>GooFans</title>
 	<link rel="icon" href={favicon} />
+	<meta property="og:site_name" content="GooFans" />
+  	<meta property="og:title" content="GooFans" />
+	<meta property="og:description" content="A community website for World of Goo fans: download new levels, mods and tools, and read resources on how to develop your own." />
+	<meta name="theme-color" content="#333333" />
 </svelte:head>
+
 <div id="bg" class="background"></div>
 	<div class="wrapper">
 		<div id="header" class="header">
@@ -92,8 +99,8 @@
 			</ul>
 			<ul>
 				<li class="account">
-					{#if username}
-						<span>{username}</span>
+					{#if userinfo}
+						<a href="/user/{userinfo.id}">{userinfo.username}</a>
 					{:else}
 						<a href="/login">Login</a>
 						<a href="/signup">Signup</a>
@@ -118,8 +125,8 @@
 		src: url(../lib/assets/fonts/TCCEB.TTF)
 	}
 
-	* {
-				font-family: SignPainter;
+	:global(*) {
+		font-family: SignPainter;
 	}
 
 	/* Background OBV! */
@@ -171,12 +178,11 @@
 				border-width: 2px;
 				border-color: #362d17;
 				border-style: solid;
-				border-radius: 10px;
+				border-radius: 8px;
 				padding: 5px 10px;
 			}
 			a:hover {
 				text-decoration: underline;
-				background-color: rgb(122, 170, 121);
 				background: linear-gradient(180deg,rgb(132, 182, 131) 0%, rgb(132, 182, 131) 100%);
 			}
 		}
@@ -190,13 +196,11 @@
 		li {
 			margin: 0;
 			a {
-				background-color: #bbd296;
 				background: linear-gradient(180deg,rgb(190, 201, 76) 0%, rgba(219, 219, 90, 1) 100%);
 				*:not(:first-child) > & {
 					border-top: none;
 				}
 				&:hover {
-					background-color: rgb(152, 178, 110);
 					background: linear-gradient(180deg,rgb(152, 178, 110) 0%, rgba(152, 178, 110) 100%);
 				}
 			}
@@ -211,6 +215,9 @@
 		list-style-type: none;
 		padding: 0px;
 		z-index: 5;
+		position: absolute;
+		right: 40px;
+		bottom: 24px;
 		a {
 			color: rgb(0, 0, 0);
 			text-decoration: none;
@@ -219,8 +226,10 @@
 			border-color: #362d17;
 			border-style: solid;
 			padding: 5px 10px;
+			border-radius: 8px;
 		}
 		a:hover {
+			text-decoration: underline;
 			background: linear-gradient(180deg,rgb(70, 108, 178) 0%, rgb(59, 58, 150) 100%);
 		}
 	}
@@ -234,16 +243,6 @@
 			margin: 0px 24px;
 			border: 5px solid #362d17;
 			background-color: #c6b282;
-		}
-	}
-
-	.account {
-		color: #fff;
-		position: absolute;
-		right: 40px;
-		bottom: 24px;
-		a {
-			color: #fff;
 		}
 	}
 

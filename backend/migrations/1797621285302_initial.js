@@ -3,7 +3,7 @@
  */
 export const up = (pgm) => {
     pgm.createTable('users', {
-        id: { type: 'bigserial', primaryKey: true, },
+        id: { type: 'bigserial', primaryKey: true },
         wogc_id: { type: 'text', notNull: true, unique: true },
         username: { type: 'text', notNull: true, unique: true },
         password_hash: { type: 'text', notNull: true },
@@ -23,12 +23,4 @@ export const up = (pgm) => {
     });
 
     pgm.createIndex('sessions', 'user_id');
-};
-
-/**
- * @param {import('node-pg-migrate').MigrationBuilder} pgm
- */
-export const down = (pgm) => {
-    pgm.dropTable('sessions');
-    pgm.dropTable('users');
 };

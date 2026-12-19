@@ -23,7 +23,8 @@
 
         try {
             error = "";
-            await instance?.createAccount(username, password);
+            await instance.createAccount(username, password);
+            await instance.login(username, password);
             window.location.href = '/';
         } catch (e) {
             if (e instanceof Error) error = e.message;
@@ -68,7 +69,6 @@
             float: right;
             width: 100px;
             height: 50px;
-            font-family: SignPainter;
             font-size: x-large;
         }
     }

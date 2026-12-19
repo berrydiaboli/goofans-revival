@@ -8,6 +8,7 @@ You will need:
 - [node.js](https://nodejs.org/)
 - [pnpm](https://pnpm.io/)
 - [PostgreSQL](https://www.postgresql.org/) (for backend only)
+- [MinIO](https://github.com/minio/minio/) (for backend only)
 
 Run this in the root of the project to install the required modules.
 ```sh
@@ -28,7 +29,7 @@ pnpm run dev
 
 ## Backend
 
-Run this in the `backend` directory to start the backend server. Before running make sure you have a postgres database set up.
+Run this in the `backend` directory to start the backend server. Before running make sure you have a postgres database and a minio bucket set up.
 ```sh
 pnpm start
 ```

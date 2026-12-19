@@ -62,11 +62,24 @@ logs the user out & clears sessionId cookie
 
 returns 204 regardless if sessionId was valid or not
 
+## `GET /users/getAvatar?userId={ID}`
+returns an image of the avatar, possible formats are png, jpeg, webp, gif.
+a valid user id that is not currently assigned to a user will return the default profile picture, however one that is considered invalid will return a 400
+
+## `GET /users/getUser?userId={ID}`
+returns a UserObject from the given id
+
 ## `GET /users/me/info`
 returns info of the current user
 
 ```js
 {
-    "username": "username"
+    "id": "0",
+    "username": "username",
+    "country": "XX" // possibly null
 }
 ```
+
+## `POST /users/me/setAvatar`
+sets your avatar picture, body must be a FormData with a image set in the `avatar` property.
+acceptable image types are png, jpeg, webp, gif

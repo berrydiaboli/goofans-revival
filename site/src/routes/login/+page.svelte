@@ -17,8 +17,10 @@
 
     async function login() {
         if (!instance) return;
+        
         try {
-            await instance?.login(username, password);
+            error = "";
+            await instance.login(username, password);
             window.location.href = '/';
         } catch (e) {
             if (e instanceof Error) error = e.message;
