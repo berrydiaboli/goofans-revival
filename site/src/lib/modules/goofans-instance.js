@@ -11,6 +11,5 @@ function getCookie(name) {
 export default async function GooFansInstance() {
     const instance = GooFans.create(BACKEND_URL, typeof cookieStore !== "undefined" ? (await cookieStore.get('sessionId'))?.value : null);
     GooFansInstance = () => instance;
-    if (typeof window === "undefined") {var window = {}};
-    return (window.goofans = await instance);
+    return await instance;
 }

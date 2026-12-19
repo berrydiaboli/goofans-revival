@@ -40,7 +40,7 @@ export default class GooFans {
      * @param {string} password
      */
     async createAccount(username, password) {
-        return await request(`${this.url}/auth/register`, {
+        return await request(`${this.url}/auth/createAccount`, {
             method: 'POST',
             body: { username, password },
         });

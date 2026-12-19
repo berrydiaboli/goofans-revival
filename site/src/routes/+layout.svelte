@@ -17,6 +17,7 @@
 
         try {
             instance = await GooFansInstance();
+			window.instance = instance;
 			if (!instance.sessionId) cookieStore.delete('sessionId');
 			else userinfo = await instance.getMyInfo();
         } catch (e) {}
