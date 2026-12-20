@@ -1,5 +1,5 @@
 <script>
-	import { themes, theme } from "#lib/modules/themes.svelte.js";
+	import { theme } from "#lib/modules/themes.svelte.js";
     import { goto } from '$app/navigation';
 
 	let {
@@ -10,7 +10,7 @@
     } = $props();
 </script>
 
-<button style:background={themes.get(theme)[type + 'ButtonColor']} onclick={href ? goto.bind(this, href) : onclick}>
+<button style:background={theme.object[type + 'ButtonColor']} onclick={href ? goto.bind(this, href) : onclick}>
     {@render children()}
 </button>
 
