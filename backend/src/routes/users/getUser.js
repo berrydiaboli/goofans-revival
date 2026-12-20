@@ -10,6 +10,7 @@ export default function ({ app, db }) {
         const user = await db.getUserById(userId);
         if (!user) {
             res.status(404).json({ error: 'User does not exist' });
+            return;
         }
 
         res.status(200).json(user);
