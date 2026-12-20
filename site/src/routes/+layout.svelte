@@ -17,7 +17,7 @@
     onMount(async () => {
 		try {
             instance = await GooFansInstance();
-			window.instance = instance;
+			window.goofans = instance;
 			if (!instance.sessionId) cookieStore.delete('sessionId');
 			else userinfo = await instance.getMyInfo();
         } catch (e) {}

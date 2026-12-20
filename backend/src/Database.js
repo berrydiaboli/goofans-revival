@@ -237,6 +237,14 @@ export default class Database {
         }
     }
 
+    async setCountry(userId, country) {
+        await this.pool.query(`
+            UPDATE users
+            SET country = $2
+            WHERE id = $1
+        `, [userId, country]);
+    }
+
     async close() {
         await this.pool.end();
     }

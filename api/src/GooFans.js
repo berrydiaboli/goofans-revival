@@ -82,6 +82,16 @@ export default class GooFans {
     }
 
     /**
+     * @param {string} country 
+     */
+    async setCountry(country) {
+        await request(`${this.url}/users/me/setCountry`, {
+            method: 'POST',
+            body: { country }
+        });
+    }
+
+    /**
      * @param {string} id 
      * @returns {User?}
      */

@@ -83,3 +83,13 @@ returns info of the current user
 ## `POST /users/me/setAvatar`
 sets your avatar picture, body must be a FormData with a image set in the `avatar` property.
 acceptable image types are png, jpeg, webp, gif
+
+## `POST /users/me/setCountry`
+sets your country
+
+example body:
+```js
+{
+    "country": "XX" // check @goofans/shared for possible countries
+}
+```

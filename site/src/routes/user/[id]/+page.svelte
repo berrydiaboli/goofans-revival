@@ -4,6 +4,7 @@
     import { onMount } from 'svelte';
     import GooFansInstance from '#lib/modules/goofans-instance.js';
     import { validAvatarMimes } from '@goofans/shared';
+    import FlagComponent from '#lib/components/FlagComponent.svelte';
 
     const { data } = $props();
     const user = $derived(new User(data.user));
@@ -55,9 +56,9 @@
         <div class="upload" role="button" onclick={uploadAvatar}>Upload</div>
     {/if}
     <div>
-        <h1>{user.username}</h1>
+        <h1>{user.username} <FlagComponent country={user.country} /></h1>
         <i>joined {new Date(user.creationDate).toDateString()}</i>
-        <p>ploopy{user.bio}</p>
+        <p>{user.bio}</p>
     </div>
 </div>
 

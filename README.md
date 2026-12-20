@@ -33,3 +33,6 @@ Run this in the `backend` directory to start the backend server. Before running 
 ```sh
 pnpm start
 ```
+
+# Credits
+Flag icons are taken from https://github.com/legacy-icons/famfamfam-flags

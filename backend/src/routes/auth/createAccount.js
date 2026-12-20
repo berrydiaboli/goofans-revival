@@ -5,7 +5,7 @@ export default function ({ app, db }) {
         if (
             !req.body ||
             !req.body.username || typeof req.body.username !== 'string' || req.body.username.length < 3 || req.body.username.length > 20 ||
-            !req.body.password || typeof req.body.username !== 'string' || req.body.password.length < 8 || req.body.password.length > 64 || !specialChars.test(req.body.password)
+            !req.body.password || typeof req.body.password !== 'string' || req.body.password.length < 8 || req.body.password.length > 64 || !specialChars.test(req.body.password)
         ) {
             res.status(400).json({created: false, error: "Invalid parameters"});
             return;
