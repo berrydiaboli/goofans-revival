@@ -5,7 +5,7 @@
     let { country, onclick } = $props();
 </script>
 
-{#if countries.has(country.toUpperCase())}
+{#if countries.has(String(country).toUpperCase())}
     <div class="root">
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <!-- svelte-ignore a11y_no_static_element_interactions -->
