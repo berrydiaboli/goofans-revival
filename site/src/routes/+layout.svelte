@@ -95,20 +95,24 @@
 					</CollapsedButtonComponent>
 				</li>
 			</ul>
-			<ul>
-				<li class="account" style:background-color={theme.object.accountBackground}>
-					{#if userinfo}
+			<ul class="account" style:background-color={theme.object.accountBackground}>
+				{#if userinfo}
+					<li>
 						<CollapsedButtonComponent title={userinfo.username} href="/user/{userinfo.id}" type="account" float="left">
 							<ButtonComponent type="collapsed" href="/user/{userinfo.id}">Profile</ButtonComponent>
 							<ButtonComponent type="collapsed">My Addins</ButtonComponent>
 							<ButtonComponent type="collapsed" href="/settings">Settings</ButtonComponent>
 							<ButtonComponent type="critical" onclick={logOut}>Log Out</ButtonComponent>
 						</CollapsedButtonComponent>
-					{:else}
+					</li>
+				{:else}
+					<li>
 						<ButtonComponent href="/login" type="account">Login</ButtonComponent>
+					</li>
+					<li>
 						<ButtonComponent href="/signup" type="account">Signup</ButtonComponent>
-					{/if}
-				</li>
+					</li>
+				{/if}
 			</ul>
 		</div>
 		<!-- This is the main body-->
@@ -170,28 +174,24 @@
 	.links {
 		display: flex;
 		list-style-type: none;
-		padding: 5px;
-		padding-left: 10px;
-		box-shadow: 0px 2.5px 0px rgb(75, 75, 75);
+		padding: 5px 10px;
 		margin-bottom: 7px;
-		border: none;
-        border-top: 2px solid rgba(255, 255, 255, 0.1);
+        border-top: 2px solid #fff2;
+        border-bottom: 2px solid #0004;
         border-radius: 10px;
-		li {
-			padding: 0px;
-			margin-right: 5px;
-			z-index: 5;
-		}
+		gap: 5px;
 	}
 	.account {
+		display: flex;
 		list-style-type: none;
-		padding: 6px 8px 4px 8px;
-		z-index: 5;
+		padding: 5px 10px;
 		position: absolute;
 		right: 40px;
-		bottom: 7px;
+		margin-bottom: 7px;
 		border-radius: 10px;
-		box-shadow: 0px 2.5px 0px rgb(86, 123, 123);
+        border-top: 2px solid #fff2;
+        border-bottom: 2px solid #0004;
+		gap: 5px;
 	}
 	.pageBorders {
 		position: relative;
