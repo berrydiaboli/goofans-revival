@@ -96,7 +96,7 @@
 				</li>
 			</ul>
 			<ul>
-				<li class="account" style:background-color={themes.get(theme).accountBackground}>
+				<li class="account" style:background-color={theme.object.accountBackground}>
 					{#if userinfo}
 						<CollapsedButtonComponent title={userinfo.username} href="/user/{userinfo.id}" type="account" float="left">
 							<ButtonComponent type="collapsed" href="/user/{userinfo.id}">Profile</ButtonComponent>
