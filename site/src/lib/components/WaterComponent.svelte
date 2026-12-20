@@ -75,5 +75,7 @@
         position: absolute;
         left: 0;
         bottom: 0;
+        width: 100vmax;
+        min-width: 1020px;
     }
 </style>

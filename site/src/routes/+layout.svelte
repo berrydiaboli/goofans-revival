@@ -120,8 +120,8 @@
 		<div id="bottom" class="bottom" style:background-image="url(/src/lib/assets/themes/{theme.id}/bottom.png)"></div>
 	</div>
 
-<footer></footer>
 <WaterComponent/>
+<footer>footer text foo bar lorem ipsum</footer>
 
 <style>
 	@font-face {
@@ -209,5 +209,15 @@
 		height: 335px;
 		background-size: contain;
 		width: 100%;
+	}
+
+	footer {
+		display: block;
+		text-align: center;
+		position: absolute;
+		color: #fff;
+		bottom: 16px;
+		width: 100%;
+		min-width: 1020px;
 	}
 </style>
