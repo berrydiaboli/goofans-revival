@@ -15,7 +15,7 @@
 </script>
 
 {#if instance}
-    Theme: <select onchange={e => theme.setTheme(e.target.value)}>
+    Theme: <select onchange={e => theme.setTheme(e.target.value)} value={theme.id}>
         {#each themes.entries() as [id, object]}
             <option value={id}>{object.name}</option>
         {/each}
