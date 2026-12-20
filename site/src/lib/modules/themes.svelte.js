@@ -5,6 +5,7 @@
  * @property {string} accountButtonColor
  * @property {string} collapsedButtonColor
  * @property {string} criticalButtonColor
+ * @property {string} waterColor
  */
 
 /** @type {Map<string, Theme>} */
@@ -14,14 +15,16 @@ export const themes = new Map([
         defaultButtonColor: '#76f987',
         accountButtonColor: '#7f7dfc',
         collapsedButtonColor: '#bec94c',
-        criticalButtonColor: '#ff8476'
+        criticalButtonColor: '#ff8476',
+        waterColor: '#000000aa'
     }],
     ['chapter2', {
         backgroundStyle: `url(${(await import('#lib/assets/themes/chapter2/bg.png')).default})`,
         defaultButtonColor: '#9cb65c',
         accountButtonColor: '#8c8fc2',
         collapsedButtonColor: '#c58e63',
-        criticalButtonColor: '#e08065'
+        criticalButtonColor: '#e08065',
+        waterColor: '#000000dd'
     }]
 ]);
 

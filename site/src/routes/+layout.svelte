@@ -7,6 +7,7 @@
 	import { themes, theme } from "#lib/modules/themes.svelte.js";
     import ButtonComponent from '#lib/components/ButtonComponent.svelte';
     import CollapsedButtonComponent from '#lib/components/CollapsedButtonComponent.svelte';
+    import WaterComponent from '#lib/components/WaterComponent.svelte';
 
 	let { children } = $props();
 
@@ -118,6 +119,7 @@
 	</div>
 
 <footer></footer>
+<WaterComponent />
 
 <style>
 	@font-face {
