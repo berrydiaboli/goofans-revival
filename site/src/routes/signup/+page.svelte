@@ -33,7 +33,7 @@
 </script>
 
 <div class="forum">
-    <h1>Use the signpainter to sign the fuck up! -The SignPainter</h1>
+    <h1>Use the signpainter to sign up! -The SignPainter</h1>
     <div class="input">
         <label>Username <input type="text" bind:value={username}/></label>
         <label>Password <input type="password" bind:value={password}/></label>
