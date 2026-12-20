@@ -18,7 +18,7 @@ export default function ({ app, db }) {
             return;
         }
         
-        await db.setBio(session.id, req.body.bio.trim().toUpperCase());
+        await db.setBio(session.id, req.body.bio.trim());
         res.status(204).end();
     });
 }

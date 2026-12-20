@@ -6,6 +6,7 @@
     import { validAvatarMimes } from '@goofans/shared';
     import FlagComponent from '#lib/components/FlagComponent.svelte';
     import FlagPickerComponent from '#lib/components/FlagPickerComponent.svelte';
+    import MarkdownComponent from '#lib/components/MarkdownComponent.svelte';
 
     const { data } = $props();
     const user = $derived(new User(data.user));
@@ -70,7 +71,7 @@
             {/if}
         </h1>
         <i>joined {new Date(user.creationDate).toDateString()}</i>
-        <p>{user.bio}</p>
+        <MarkdownComponent content={user.bio} />
     </div>
 </div>
 
@@ -79,6 +80,7 @@
         padding: 16px;
         display: flex;
         gap: 16px;
+        align-items: flex-start;
 
         .avatar {
             width: 128px;
@@ -93,10 +95,6 @@
             opacity: 0.5;
             margin-bottom: 0.5em;
             display: inline-block;
-        }
-
-        p {
-            margin: 0;
         }
 
         .upload {
