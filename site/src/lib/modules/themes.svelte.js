@@ -34,11 +34,22 @@ export const themes = new Map([
         waterColor: '#000000dd',
         navBackground: '#3f3d00',
         accountBackground: 'rgb(59, 84, 81)'
+    }],
+    ['tomorrowCorp', {
+        name: 'Tomorrow Corperation',
+        backgroundStyle: `url(${(await import('#lib/assets/themes/tomorrowCorp/bg.png')).default})`,
+        defaultButtonColor: '#9cb65c',
+        accountButtonColor: '#8c8fc2',
+        collapsedButtonColor: '#c58e63',
+        criticalButtonColor: '#e08065',
+        waterColor: '#000000dd',
+        navBackground: '#3d352d',
+        accountBackground: 'rgb(48, 70, 59)'
     }]
 ]);
 
 export const theme = new class Theme {
-    id = $state('classic')
+    id = $state('tomorrowCorp')
     object = $derived(themes.get(this.id))
 
     setTheme(id, dontStore = false) {

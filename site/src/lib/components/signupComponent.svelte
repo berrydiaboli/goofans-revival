@@ -9,13 +9,6 @@
     let passwordConfirm = $state("");
     let error = $state("");
 
-    onMount(async () => {
-        try {
-            instance = await GooFansInstance();
-            if (instance.sessionId) window.location.href = '/';
-        } catch (e) {}
-    });
-
     async function signup() {
         if (!instance) return;
 
@@ -31,20 +24,46 @@
         }
     }
 </script>
-
-<div class="forum">
-    <h1>Use the signpainter to sign up! -The SignPainter</h1>
-    <div class="input">
-        <label>Username <input type="text" bind:value={username}/></label>
-        <label>Password <input type="password" bind:value={password}/></label>
-        <label>Repeat Password <input type="password" bind:value={passwordConfirm}/></label>
-        <button onclick={signup}>Sign Up</button>
+<div class="background">
+    <div class="signpost">
+        <h1>Use the signpainter to sign up! -The SignPainter</h1>
+        <div class="input">
+            <label>Username <input type="text" bind:value={username}/></label>
+            <label>Password <input type="password" bind:value={password}/></label>
+            <label>Repeat Password <input type="password" bind:value={passwordConfirm}/></label>
+            <button onclick={signup}>Sign Up</button>
+        </div>
+        <span class="error">{error}</span>
     </div>
-    <span class="error">{error}</span>
 </div>
-
 <style>
-    .forum {
+
+    @keyframes signpostgoingupanim {
+        0% {
+            transform: translate(-500px, 1000px) scale(0.5,0.5) rotateX(90deg) rotate(30deg);
+        }
+        72% {
+            transform: translate(200px, 100px) scale(0.8,0.8) rotateX(15deg) rotate(30deg);
+        }
+        100% {
+            transform: translate(0px, 0px);
+        }
+    }
+    .background {
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        z-index: 15;
+        background-color: rgba(0, 0, 0, 0.5);
+        top: 0;
+        display: flex;
+        padding-top: 100px;
+    }
+
+    .signpost {
+        animation-name: signpostgoingupanim;
+        animation-duration: 0.6s;
+        animation-timing-function:cubic-bezier(0.7, 0.445, 0.465, 0.445);
         width: 674px;
         height: 430px;
         margin: 0 auto;
@@ -64,9 +83,9 @@
                 font-size: 1.5em;
                 input {
                     margin-left: 10px;
-                    background-color: rgb(239, 239, 239);
+                    background-color: rgba(239, 239, 239, 0.25);
                     border-radius: 3px;
-                    border-color: rgb(0, 0, 0);
+                    border-color: rgba(0, 0, 0, 0.75);
                     border-width: 2px;
                     border-style: solid;
                     padding: 5px;

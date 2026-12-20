@@ -125,7 +125,7 @@
 		<div id="bottom" class="bottom" style:background-image="url(/src/lib/assets/themes/{theme.id}/bottom.png)"></div>
 	</div>
 
-<SignupTestComponent/>
+<!-- <SignupTestComponent/> -->
 <WaterComponent/>
 <footer>footer text foo bar lorem ipsum</footer>
 
@@ -137,12 +137,6 @@
 
 	:global(*) {
 		font-family: SignPainter;
-	}
-
-	.signup {
-		position: fixed;
-		z-index: 15;
-		top: 0;
 	}
 
 	/* Background OBV! */
