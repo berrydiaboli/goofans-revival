@@ -35,4 +35,4 @@ pnpm start
 ```
 
 # Credits
-Flag icons are taken from https://github.com/legacy-icons/famfamfam-flags
+Flag icons are taken from https://github.com/rangoo94/famfamfam-flags

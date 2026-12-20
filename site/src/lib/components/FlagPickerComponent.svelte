@@ -1,5 +1,4 @@
 <script>
-    import flagAssets from "#lib/modules/flag-assets.js";
     import { countries } from "@goofans/shared";
     import FlagComponent from "./FlagComponent.svelte";
 
