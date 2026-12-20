@@ -44,7 +44,7 @@
 <div id="bg" class="background" style:background-image={themes.get(theme).backgroundStyle}></div>
 	<div class="wrapper">
 		<div id="header" class="header" style:background-image="url(/src/lib/assets/themes/{theme}/header.png)">
-			<ul class="links">
+			<ul class="links" style:background-color={themes.get(theme).navBackground}>
 				<li>
 					<CollapsedButtonComponent title="GooFans" href="/">
 						<ButtonComponent type="collapsed">Leaderboards</ButtonComponent>
@@ -94,7 +94,7 @@
 				</li>
 			</ul>
 			<ul>
-				<li class="account">
+				<li class="account" style:background-color={themes.get(theme).navBackground}>
 					{#if userinfo}
 						<CollapsedButtonComponent title={userinfo.username} href="/user/{userinfo.id}" type="account" float="left">
 							<ButtonComponent type="collapsed" href="/user/{userinfo.id}">Profile</ButtonComponent>
@@ -119,7 +119,7 @@
 	</div>
 
 <footer></footer>
-<WaterComponent />
+<WaterComponent/>
 
 <style>
 	@font-face {
@@ -168,6 +168,13 @@
 	.links {
 		display: flex;
 		list-style-type: none;
+		padding: 10px;
+		padding-left: 15px;
+		border-radius: 20px;
+		border-color: rgba(255, 255, 255, 0.4);
+		border-style: solid;
+		border-width: 2px;
+		margin-bottom: 7px;
 		li {
 			padding: 0px;
 			margin-right: 5px;
@@ -176,11 +183,16 @@
 	}
 	.account {
 		list-style-type: none;
-		padding: 0px;
+		padding: 10px;
 		z-index: 5;
 		position: absolute;
 		right: 40px;
 		bottom: 16px;
+		border-color: rgba(255, 255, 255, 0.4);
+		border-style: solid;
+		border-width: 2px;
+		border-radius: 20px;
+		margin-bottom: -10px;
 	}
 	.pageBorders {
 		position: relative;
