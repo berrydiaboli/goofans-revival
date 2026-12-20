@@ -22,7 +22,7 @@ export const themes = new Map([
         criticalButtonColor: '#ff8476',
         waterColor: '#000000aa',
         navBackground: '#262525',
-        accountBackground: 'rgb(59, 84, 81)'
+        accountBackground: 'rgb(69, 98, 91)'
     }],
     ['chapter2', {
         name: 'Little Miss World of Goo',

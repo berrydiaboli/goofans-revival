@@ -170,13 +170,13 @@
 	.links {
 		display: flex;
 		list-style-type: none;
-		padding: 10px;
-		padding-left: 15px;
-		border-radius: 20px;
-		border-color: rgba(255, 255, 255, 0.4);
-		border-style: solid;
-		border-width: 2px;
+		padding: 5px;
+		padding-left: 10px;
+		box-shadow: 0px 2.5px 0px rgb(75, 75, 75);
 		margin-bottom: 7px;
+		border: none;
+        border-top: 2px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
 		li {
 			padding: 0px;
 			margin-right: 5px;
@@ -185,16 +185,13 @@
 	}
 	.account {
 		list-style-type: none;
-		padding: 10px;
+		padding: 6px 8px 4px 8px;
 		z-index: 5;
 		position: absolute;
 		right: 40px;
-		bottom: 17px;
-		border-color: rgba(255, 255, 255, 0.4);
-		border-style: solid;
-		border-width: 2px;
-		border-radius: 20px;
-		margin-bottom: -10px;
+		bottom: 7px;
+		border-radius: 10px;
+		box-shadow: 0px 2.5px 0px rgb(86, 123, 123);
 	}
 	.pageBorders {
 		position: relative;

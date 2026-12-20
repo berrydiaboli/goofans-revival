@@ -23,7 +23,7 @@
         border: none;
         border-top: 2px solid #fff6;
         border-bottom: 2px solid #0008;
-        border-radius: 8px;
+        border-radius: 3px;
         padding: 5px 10px;
         color: #000b;
         cursor: pointer;
