@@ -38,8 +38,8 @@
         <label>Username <input type="text" bind:value={username}/></label>
         <label>Password <input type="password" bind:value={password}/></label>
         <label>Repeat Password <input type="password" bind:value={passwordConfirm}/></label>
+        <button onclick={signup}>Sign Up</button>
     </div>
-    <button onclick={signup}>Sign Up</button>
     <span class="error">{error}</span>
 </div>
 
@@ -54,7 +54,7 @@
         h1 {
             margin: 40px;
             margin-top: 10px;
-            padding-top: 30px;
+            padding-top: 45px;
         }
         .input {
             margin:45px;
@@ -64,6 +64,12 @@
                 font-size: 1.5em;
                 input {
                     margin-left: 10px;
+                    background-color: rgb(239, 239, 239);
+                    border-radius: 3px;
+                    border-color: rgb(0, 0, 0);
+                    border-width: 2px;
+                    border-style: solid;
+                    padding: 5px;
                 }
             }
         }
@@ -73,7 +79,6 @@
             width: 100px;
             height: 50px;
             font-size: x-large;
-            margin-right: 50px;
             background-color: #C4A484;
             border-radius: 10px;
             border-style: solid;
