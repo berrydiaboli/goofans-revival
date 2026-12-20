@@ -4,16 +4,18 @@
     import GooFansInstance from "#lib/modules/goofans-instance.js";
     import { onMount } from "svelte";
 
-	import { themes, theme } from "#lib/modules/themes.svelte.js";
+	import { theme, themes } from "#lib/modules/themes.svelte.js";
     import ButtonComponent from '#lib/components/ButtonComponent.svelte';
     import CollapsedButtonComponent from '#lib/components/CollapsedButtonComponent.svelte';
     import WaterComponent from '#lib/components/WaterComponent.svelte';
 
-	let { children } = $props();
+	let { data, children } = $props();
 
 	/** @type {import('@goofans/api').default?} */
     let instance = null;
 	let userinfo = $state(null);
+
+	if (themes.has(data.theme)) theme.setTheme(data.theme, true);
 
     onMount(async () => {
 		try {
@@ -41,10 +43,10 @@
 	<meta name="theme-color" content="#333333" />
 </svelte:head>
 
-<div id="bg" class="background" style:background-image={themes.get(theme).backgroundStyle}></div>
+<div id="bg" class="background" style:background-image={theme.object.backgroundStyle}></div>
 	<div class="wrapper">
-		<div id="header" class="header" style:background-image="url(/src/lib/assets/themes/{theme}/header.png)">
-			<ul class="links" style:background-color={themes.get(theme).navBackground}>
+		<div id="header" class="header" style:background-image="url(/src/lib/assets/themes/{theme.id}/header.png)">
+			<ul class="links" style:background-color={theme.object.navBackground}>
 				<li>
 					<CollapsedButtonComponent title="GooFans" href="/">
 						<ButtonComponent type="collapsed">Leaderboards</ButtonComponent>
@@ -94,12 +96,12 @@
 				</li>
 			</ul>
 			<ul>
-				<li class="account" style:background-color={themes.get(theme).navBackground}>
+				<li class="account" style:background-color={theme.object.navBackground}>
 					{#if userinfo}
 						<CollapsedButtonComponent title={userinfo.username} href="/user/{userinfo.id}" type="account" float="left">
 							<ButtonComponent type="collapsed" href="/user/{userinfo.id}">Profile</ButtonComponent>
 							<ButtonComponent type="collapsed">My Addins</ButtonComponent>
-							<ButtonComponent type="collapsed">Settings</ButtonComponent>
+							<ButtonComponent type="collapsed" href="/settings">Settings</ButtonComponent>
 							<ButtonComponent type="critical" onclick={logOut}>Log Out</ButtonComponent>
 						</CollapsedButtonComponent>
 					{:else}
@@ -110,12 +112,12 @@
 			</ul>
 		</div>
 		<!-- This is the main body-->
-		<div id="pageBorders" class="pageBorders" style:background-image="url(/src/lib/assets/themes/{theme}/border.png)">
+		<div id="pageBorders" class="pageBorders" style:background-image="url(/src/lib/assets/themes/{theme.id}/border.png)">
 			<div class="page">
 				<div class="content" style="min-height: 500px;">{@render children()}</div>
 			</div>
 		</div>
-		<div id="bottom" class="bottom" style:background-image="url(/src/lib/assets/themes/{theme}/bottom.png)"></div>
+		<div id="bottom" class="bottom" style:background-image="url(/src/lib/assets/themes/{theme.id}/bottom.png)"></div>
 	</div>
 
 <footer></footer>

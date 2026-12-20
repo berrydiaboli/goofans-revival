@@ -1,5 +1,5 @@
 <script>
-	import { themes, theme } from "#lib/modules/themes.svelte.js";
+	import { theme } from "#lib/modules/themes.svelte.js";
     import { onMount } from "svelte";
 
     const pointAmount = 51;
@@ -67,7 +67,7 @@
 </script>
 
 <svg bind:this={svg} viewBox="0 -100 500 150" xmlns="http://www.w3.org/2000/svg" onmousemove={splash} role='img'>
-    <path d={path} fill={themes.get(theme).waterColor} />
+    <path d={path} fill={theme.object.waterColor} />
 </svg>
 
 <style>

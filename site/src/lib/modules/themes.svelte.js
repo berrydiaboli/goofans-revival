@@ -1,5 +1,6 @@
 /**
  * @typedef {Object} Theme
+ * @property {string} name
  * @property {string} backgroundStyle
  * @property {string} defaultButtonColor
  * @property {string} accountButtonColor
@@ -12,6 +13,7 @@
 /** @type {Map<string, Theme>} */
 export const themes = new Map([
     ['classic', {
+        name: 'Classic',
         backgroundStyle: 'linear-gradient(to bottom, #5a53f2, #8393d8)',
         defaultButtonColor: '#76f987',
         accountButtonColor: '#7f7dfc',
@@ -21,6 +23,7 @@ export const themes = new Map([
         navBackground: '#262525'
     }],
     ['chapter2', {
+        name: 'Little Miss World of Goo',
         backgroundStyle: `url(${(await import('#lib/assets/themes/chapter2/bg.png')).default})`,
         defaultButtonColor: '#9cb65c',
         accountButtonColor: '#8c8fc2',
@@ -31,4 +34,12 @@ export const themes = new Map([
     }]
 ]);
 
-export const theme = $state('chapter2');
+export const theme = new class Theme {
+    id = $state('classic')
+    object = $derived(themes.get(this.id))
+
+    setTheme(id, dontStore = false) {
+        this.id = id;
+        if (!dontStore) cookieStore.set('theme', id);
+    }
+};
