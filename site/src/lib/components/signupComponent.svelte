@@ -1,5 +1,6 @@
 <script>
     import GooFansInstance from "#lib/modules/goofans-instance.js";
+    import signupState from "#lib/modules/signup-state.svelte.js";
     import { onMount } from "svelte";
 
     /** @type {import('@goofans/api').default?} */
@@ -8,6 +9,13 @@
     let password = $state("");
     let passwordConfirm = $state("");
     let error = $state("");
+
+    onMount(async () => {
+        try {
+            instance = await GooFansInstance();
+            if (instance.sessionId) window.location.href = '/';
+        } catch (e) {}
+    });
 
     async function signup() {
         if (!instance) return;
@@ -18,24 +26,24 @@
             error = "";
             await instance.createAccount(username, password);
             await instance.login(username, password);
-            window.location.href = '/';
+            window.location.reload();
         } catch (e) {
             if (e instanceof Error) error = e.message;
         }
     }
 </script>
-<div class="background">
-    <div class="signpost">
-        <h1>Use the signpainter to sign up! -The SignPainter</h1>
-        <div class="input">
-            <label>Username <input type="text" bind:value={username}/></label>
-            <label>Password <input type="password" bind:value={password}/></label>
-            <label>Repeat Password <input type="password" bind:value={passwordConfirm}/></label>
-            <button onclick={signup}>Sign Up</button>
-        </div>
-        <span class="error">{error}</span>
+
+<div class="forum">
+    <h1>Use the signpainter to sign up! -The SignPainter</h1>
+    <div class="input">
+        <label>Username <input type="text" bind:value={username}/></label>
+        <label>Password <input type="password" bind:value={password}/></label>
+        <label>Repeat Password <input type="password" bind:value={passwordConfirm}/></label>
+        <button onclick={signup}>Sign Up</button>
     </div>
+    <span class="error">{error}</span>
 </div>
+
 <style>
 
     @keyframes signpostgoingupanim {

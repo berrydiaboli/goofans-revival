@@ -1,5 +1,6 @@
 <script>
     import GooFansInstance from "#lib/modules/goofans-instance.js";
+    import signupState from "#lib/modules/signup-state.svelte.js";
     import { theme, themes } from "#lib/modules/themes.svelte.js";
     import { onMount } from "svelte";
 
@@ -9,7 +10,7 @@
     onMount(async () => {
         try {
             instance = await GooFansInstance();
-            if (!instance.sessionId) window.location.href = '/login';
+            if (!instance.sessionId) signupState.active = true;
         } catch (e) {}
     });
 </script>
