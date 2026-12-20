@@ -39,26 +39,29 @@
         <label>Password <input type="password" bind:value={password}/></label>
         <label>Repeat Password <input type="password" bind:value={passwordConfirm}/></label>
     </div>
-    <button onclick={signup}>Login</button>
+    <button onclick={signup}>Sign Up</button>
     <span class="error">{error}</span>
 </div>
 
 <style>
     .forum {
-        background-color: rgb(203, 204, 204);
-        width: 70%;
+        width: 674px;
+        height: 430px;
         margin: 0 auto;
-
+        background-image: url(/src/lib/assets/img/signpost.png);
+        background-size: cover;
+          -webkit-text-stroke: 4px rgba(0, 0, 0, 0.25);
+        h1 {
+            margin: 40px;
+            margin-top: 10px;
+            padding-top: 30px;
+        }
         .input {
-            display:contents;
-            justify-content: center;
-            align-items: center;
-
+            margin:45px;
             label {
                 display:flex;
-                background-color: rgba(119, 119, 119, 0.677);
                 padding: 10px;
-                font-size: larger;
+                font-size: 1.5em;
                 input {
                     margin-left: 10px;
                 }
@@ -70,6 +73,11 @@
             width: 100px;
             height: 50px;
             font-size: x-large;
+            margin-right: 50px;
+            background-color: #C4A484;
+            border-radius: 10px;
+            border-style: solid;
+            border-color: rgba(0, 0, 0, 0.5);
         }
     }
     .error {

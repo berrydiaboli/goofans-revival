@@ -94,7 +94,7 @@
 				</li>
 			</ul>
 			<ul>
-				<li class="account" style:background-color={themes.get(theme).navBackground}>
+				<li class="account" style:background-color={themes.get(theme).accountBackground}>
 					{#if userinfo}
 						<CollapsedButtonComponent title={userinfo.username} href="/user/{userinfo.id}" type="account" float="left">
 							<ButtonComponent type="collapsed" href="/user/{userinfo.id}">Profile</ButtonComponent>
@@ -187,7 +187,7 @@
 		z-index: 5;
 		position: absolute;
 		right: 40px;
-		bottom: 16px;
+		bottom: 17px;
 		border-color: rgba(255, 255, 255, 0.4);
 		border-style: solid;
 		border-width: 2px;
@@ -205,7 +205,6 @@
 			background-color: #c6b282;
 		}
 	}
-
 	.bottom {
 		background-repeat: no-repeat;
 		height: 335px;
