@@ -56,7 +56,8 @@
     {/if}
     <div>
         <h1>{user.username}</h1>
-        <p>{user.bio}</p>
+        <i>joined {new Date(user.creationDate).toDateString()}</i>
+        <p>ploopy{user.bio}</p>
     </div>
 </div>
 
@@ -72,8 +73,13 @@
         }
 
         h1 {
-            margin-top: 0;
-            margin-bottom: 0.5rem;
+            margin: 0;
+        }
+
+        i {
+            opacity: 0.5;
+            margin-bottom: 0.5em;
+            display: inline-block;
         }
 
         p {

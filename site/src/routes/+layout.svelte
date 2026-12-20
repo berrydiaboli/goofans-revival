@@ -4,8 +4,9 @@
     import GooFansInstance from "#lib/modules/goofans-instance.js";
     import { onMount } from "svelte";
 
-	import { themes } from "#lib/modules/themes.js";
-	const theme = $state('classic');
+	import { themes, theme } from "#lib/modules/themes.svelte.js";
+    import ButtonComponent from '#lib/components/ButtonComponent.svelte';
+    import CollapsedButtonComponent from '#lib/components/CollapsedButtonComponent.svelte';
 
 	let { children } = $props();
 
@@ -21,6 +22,12 @@
 			else userinfo = await instance.getMyInfo();
         } catch (e) {}
     });
+
+	async function logOut() {
+		await instance.logout();
+		cookieStore.delete('sessionId');
+		location.reload();
+	}
 </script>
 
 
@@ -38,69 +45,65 @@
 		<div id="header" class="header" style:background-image="url(/src/lib/assets/themes/{theme}/header.png)">
 			<ul class="links">
 				<li>
-					<a href="/">Goofans</a>
-					<ul class="collapsedLinks">
-						<li><a href="/">Portal</a></li>
-						<li><a href="">Leaderboards</a></li>
-						<li><a href="">News & Updates</a></li>
-						<li><a href="https://discord.gg/6bGsMwTfRH">Goofans Discord</a></li>
-						<li><a href="http://goofans.com/">Old Goofans</a></li>
-					</ul>
+					<CollapsedButtonComponent title="GooFans" href="/">
+						<ButtonComponent type="collapsed">Leaderboards</ButtonComponent>
+						<ButtonComponent type="collapsed">News & Updates</ButtonComponent>
+						<ButtonComponent type="collapsed" href="https://discord.gg/6bGsMwTfRH">Discord</ButtonComponent>
+						<ButtonComponent type="collapsed" href="https://goofans.com">Old GooFans</ButtonComponent>
+					</CollapsedButtonComponent>
 				</li>
 				<li>
-					<a href="">World of Goo</a>
-					<ul class="collapsedLinks">
-						<li><a href="">Getting World of Goo</a></li>
-						<li><a href="">Levels</a></li>
-						<li><a href="">Balls</a></li>
-						<li><a href="">Easter Eggs</a></li>
-						<li><a href="">FAQ</a></li>
-						<li><a href="">Leaderboards</a></li>
-					</ul>
+					<CollapsedButtonComponent title="World of Goo">
+						<ButtonComponent type="collapsed">Getting World of Goo</ButtonComponent>
+						<ButtonComponent type="collapsed">Levels</ButtonComponent>
+						<ButtonComponent type="collapsed">Balls</ButtonComponent>
+						<ButtonComponent type="collapsed">Easter Eggs</ButtonComponent>
+						<ButtonComponent type="collapsed">FAQ</ButtonComponent>
+						<ButtonComponent type="collapsed">Leaderboards</ButtonComponent>
+					</CollapsedButtonComponent>
 				</li>
 				<li>
-					<a href="">GooTool</a>
-					<ul class="collapsedLinks">
-						<li><a href="">About GooTool</a></li>
-						<li><a href="">Download Now</a></li>
-						<li><a href="">FAQ</a></li>
-						<li><a href="">Troubleshooting</a></li>
-					</ul>
+					<CollapsedButtonComponent title="GooTool">
+						<ButtonComponent type="collapsed">About GooTool</ButtonComponent>
+						<ButtonComponent type="collapsed">Downloads</ButtonComponent>
+						<ButtonComponent type="collapsed">FAQ</ButtonComponent>
+						<ButtonComponent type="collapsed">Troubleshooting</ButtonComponent>
+					</CollapsedButtonComponent>
 				</li>
 				<li>
-					<a href="">World of Goo Addins</a>
-					<ul class="collapsedLinks">
-						<li><a href="">Levels</a></li>
-						<li><a href="">Level Packs</a></li>
-						<li><a href="">Chapters</a></li>
-						<li><a href="">Ball Styles (Goo Corp)</a></li>
-						<li><a href="">Ball Styles (Other)</a></li>
-						<li><a href="">Themes</a></li>
-						<li><a href="">Utilities</a></li>
-						<li><a href="">Samples</a></li>
-						<li><a href="">Other Addins</a></li>
-					</ul>
+					<CollapsedButtonComponent title="Addins">
+						<ButtonComponent type="collapsed">Levels</ButtonComponent>
+						<ButtonComponent type="collapsed">Level Packs</ButtonComponent>
+						<ButtonComponent type="collapsed">Chapters</ButtonComponent>
+						<ButtonComponent type="collapsed">Ball Styles</ButtonComponent>
+						<ButtonComponent type="collapsed">Themes</ButtonComponent>
+						<ButtonComponent type="collapsed">Utilities</ButtonComponent>
+						<ButtonComponent type="collapsed">Samples</ButtonComponent>
+					</CollapsedButtonComponent>
 				</li>
 				<li>
-					<a href="">Developers</a>
-					<ul class="collapsedLinks">
-						<li><a href="">Level Editor</a></li>
-						<li><a href="">Addin File Format</a></li>
-						<li><a href="">Game File Formats</a></li>
-						<li><a href="">Image Localisation</a></li>
-						<li><a href="">Resources</a></li>
-						<li><a href="">Developer Forum</a></li>
-						<li><a href="">Developer FAQ</a></li>
-					</ul>
+					<CollapsedButtonComponent title="Developers">
+						<ButtonComponent type="collapsed">Level Editor</ButtonComponent>
+						<ButtonComponent type="collapsed">Addin Format</ButtonComponent>
+						<ButtonComponent type="collapsed">Game File Formats</ButtonComponent>
+						<ButtonComponent type="collapsed">Image Localisation</ButtonComponent>
+						<ButtonComponent type="collapsed">Resources</ButtonComponent>
+						<ButtonComponent type="collapsed">FAQ</ButtonComponent>
+					</CollapsedButtonComponent>
 				</li>
 			</ul>
 			<ul>
 				<li class="account">
 					{#if userinfo}
-						<a href="/user/{userinfo.id}">{userinfo.username}</a>
+						<CollapsedButtonComponent title={userinfo.username} href="/user/{userinfo.id}" type="account" float="left">
+							<ButtonComponent type="collapsed" href="/user/{userinfo.id}">Profile</ButtonComponent>
+							<ButtonComponent type="collapsed">My Addins</ButtonComponent>
+							<ButtonComponent type="collapsed">Settings</ButtonComponent>
+							<ButtonComponent type="critical" onclick={logOut}>Log Out</ButtonComponent>
+						</CollapsedButtonComponent>
 					{:else}
-						<a href="/login">Login</a>
-						<a href="/signup">Signup</a>
+						<ButtonComponent href="/login" type="account">Login</ButtonComponent>
+						<ButtonComponent href="/signup" type="account">Signup</ButtonComponent>
 					{/if}
 				</li>
 			</ul>
@@ -167,45 +170,6 @@
 			padding: 0px;
 			margin-right: 5px;
 			z-index: 5;
-			a {
-				display:block;
-				color: rgb(0, 0, 0);
-				text-decoration: none;
-				background: linear-gradient(180deg,rgb(90, 219, 122, 1) 0%, rgb(123, 255, 138) 100%);
-				border-width: 2px;
-				border-color: #362d17;
-				border-style: solid;
-				border-radius: 8px;
-				padding: 5px 10px;
-			}
-			a:hover {
-				text-decoration: underline;
-				background: linear-gradient(180deg,rgb(132, 182, 131) 0%, rgb(132, 182, 131) 100%);
-			}
-		}
-	}
-	.collapsedLinks {
-		display:list-item;
-		list-style-type: none;
-		padding: 0;
-		margin: 0;
-		position: absolute;
-		li {
-			margin: 0;
-			a {
-				background: linear-gradient(180deg,rgb(190, 201, 76) 0%, rgba(219, 219, 90, 1) 100%);
-				*:not(:first-child) > & {
-					border-top: none;
-				}
-				&:hover {
-					background: linear-gradient(180deg,rgb(152, 178, 110) 0%, rgba(152, 178, 110) 100%);
-				}
-			}
-		}
-
-		*:not(:hover) + &:not(:hover) {
-			visibility: hidden;
-			height: 0;
 		}
 	}
 	.account {
@@ -214,21 +178,7 @@
 		z-index: 5;
 		position: absolute;
 		right: 40px;
-		bottom: 24px;
-		a {
-			color: rgb(0, 0, 0);
-			text-decoration: none;
-			background: linear-gradient(180deg,rgb(90, 135, 219) 0%, rgb(125, 123, 255) 100%);
-			border-width: 2px;
-			border-color: #362d17;
-			border-style: solid;
-			padding: 5px 10px;
-			border-radius: 8px;
-		}
-		a:hover {
-			text-decoration: underline;
-			background: linear-gradient(180deg,rgb(70, 108, 178) 0%, rgb(59, 58, 150) 100%);
-		}
+		bottom: 16px;
 	}
 	.pageBorders {
 		position: relative;

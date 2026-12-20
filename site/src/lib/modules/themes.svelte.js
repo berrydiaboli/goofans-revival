@@ -1,0 +1,28 @@
+/**
+ * @typedef {Object} Theme
+ * @property {string} backgroundStyle
+ * @property {string} defaultButtonColor
+ * @property {string} accountButtonColor
+ * @property {string} collapsedButtonColor
+ * @property {string} criticalButtonColor
+ */
+
+/** @type {Map<string, Theme>} */
+export const themes = new Map([
+    ['classic', {
+        backgroundStyle: 'linear-gradient(to bottom, #5a53f2, #8393d8)',
+        defaultButtonColor: '#76f987',
+        accountButtonColor: '#7f7dfc',
+        collapsedButtonColor: '#bec94c',
+        criticalButtonColor: '#ff8476'
+    }],
+    ['chapter2', {
+        backgroundStyle: `url(${(await import('#lib/assets/themes/chapter2/bg.png')).default})`,
+        defaultButtonColor: '#9cb65c',
+        accountButtonColor: '#8c8fc2',
+        collapsedButtonColor: '#c58e63',
+        criticalButtonColor: '#e08065'
+    }]
+]);
+
+export const theme = $state('classic');

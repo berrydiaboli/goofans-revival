@@ -1,4 +1,5 @@
 <script>
+    import ButtonComponent from "#lib/components/ButtonComponent.svelte";
     import GooFansInstance from "#lib/modules/goofans-instance.js";
     import { onMount } from "svelte";
 
@@ -16,4 +17,8 @@
     });
 </script>
 
-<span>Status: {status}</span>
+<span>Status: {status}</span><br />
+
+<ButtonComponent>button</ButtonComponent>
+<ButtonComponent type="account">button</ButtonComponent>
+<ButtonComponent type="critical">button</ButtonComponent>
