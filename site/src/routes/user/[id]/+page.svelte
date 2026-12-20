@@ -5,6 +5,7 @@
     import GooFansInstance from '#lib/modules/goofans-instance.js';
     import { validAvatarMimes } from '@goofans/shared';
     import FlagComponent from '#lib/components/FlagComponent.svelte';
+    import FlagPickerComponent from '#lib/components/FlagPickerComponent.svelte';
 
     const { data } = $props();
     const user = $derived(new User(data.user));
@@ -37,6 +38,10 @@
         reader.addEventListener('load', () => avatarURL = reader.result);
         reader.readAsDataURL(image);
     }
+
+    async function setCountry(country) {
+        await instance.setCountry(country);
+    }
 </script>
 
 <svelte:head>
@@ -56,7 +61,14 @@
         <div class="upload" role="button" onclick={uploadAvatar}>Upload</div>
     {/if}
     <div>
-        <h1>{user.username} <FlagComponent country={user.country} /></h1>
+        <h1>
+            <span>{user.username}</span>
+            {#if userinfo && userinfo.id === user.id}
+                <FlagPickerComponent country={user.country} onchange={setCountry} />
+            {:else}
+                <FlagComponent country={user.country} />
+            {/if}
+        </h1>
         <i>joined {new Date(user.creationDate).toDateString()}</i>
         <p>{user.bio}</p>
     </div>
