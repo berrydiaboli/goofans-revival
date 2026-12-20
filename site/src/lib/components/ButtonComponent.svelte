@@ -28,6 +28,10 @@
         color: #000b;
         cursor: pointer;
 
+        &:hover {
+            filter: brightness(0.8);
+        }
+
         &:active {
             border-bottom: none;
             margin-top: 2px;
