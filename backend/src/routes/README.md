@@ -84,6 +84,16 @@ returns info of the current user
 sets your avatar picture, body must be a FormData with a image set in the `avatar` property.
 acceptable image types are png, jpeg, webp, gif
 
+## `POST /users/me/setBio`
+sets your bio
+
+example body:
+```js
+{
+    "bio": "hello this is my biography" // max length 500
+}
+```
+
 ## `POST /users/me/setCountry`
 sets your country
 

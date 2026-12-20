@@ -92,6 +92,16 @@ export default class GooFans {
     }
 
     /**
+     * @param {string} bio 
+     */
+    async setBio(bio) {
+        await request(`${this.url}/users/me/setBio`, {
+            method: 'POST',
+            body: { bio }
+        });
+    }
+
+    /**
      * @param {string} id 
      * @returns {User?}
      */

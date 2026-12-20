@@ -9,7 +9,7 @@
 
     const { data } = $props();
     const user = $derived(new User(data.user));
-    let avatarURL = $state(`${BACKEND_URL}/users/getAvatar?userId=${user.id}`);
+    let avatarURL = $derived(`${BACKEND_URL}/users/getAvatar?userId=${user.id}`);
 
     /** @type {import('@goofans/api').default?} */
     let instance = null;

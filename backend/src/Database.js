@@ -237,12 +237,28 @@ export default class Database {
         }
     }
 
+    /**
+     * @param {string} userId
+     * @param {string} country 
+     */
     async setCountry(userId, country) {
         await this.pool.query(`
             UPDATE users
             SET country = $2
             WHERE id = $1
         `, [userId, country]);
+    }
+
+    /**
+     * @param {string} userId
+     * @param {string} bio 
+     */
+    async setBio(userId, bio) {
+        await this.pool.query(`
+            UPDATE users
+            SET bio = $2
+            WHERE id = $1
+        `, [userId, bio]);
     }
 
     async close() {
