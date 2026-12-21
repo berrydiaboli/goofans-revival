@@ -97,6 +97,7 @@
 
         .avatar {
             min-width: 128px;
+            max-width: 128px;
             border-radius: 8px;
             margin-top: 10px;
             background-color: rgb(235, 235, 235);
@@ -120,6 +121,7 @@
         .upload {
             position: absolute;
             width: 128px;
+            max-width: 128px;
             margin-top: 10px;
             aspect-ratio: 1;
             backdrop-filter: brightness(0.5) blur(8px);
