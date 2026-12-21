@@ -53,16 +53,16 @@
                 {#if signupState.active === 'signup'}
                     <h1>Let's help you get set up! -The SignPainter</h1>
                     <div class="input">
-                        <label>Username <input type="text" bind:value={username}/></label>
-                        <label>Password <input type="password" bind:value={password}/></label>
-                        <label>Repeat Password <input type="password" bind:value={passwordConfirm}/></label>
+                        <label>Username <input type="text" bind:value={username} minlength="3" maxlength="20"/></label>
+                        <label>Password <input type="password" bind:value={password} minlength="8" maxlength="64"/></label>
+                        <label>Repeat Password <input type="password" bind:value={passwordConfirm} minlength="8" maxlength="64"/></label>
                         <button onclick={signup}><p>Sign Up</p></button>
                     </div>
                 {:else}
                     <h1>Let's help you get set up! -The SignPainter</h1>
                     <div class="input">
-                        <label>Username <input type="text" bind:value={username}/></label>
-                        <label>Password <input type="password" bind:value={password}/></label>
+                        <label>Username <input type="text" bind:value={username} minlength="3" maxlength="20"/></label>
+                        <label>Password <input type="password" bind:value={password} minlength="8" maxlength="64"/></label>
                         <button onclick={login}><p>Log In</p></button>
                     </div>
                 {/if}
