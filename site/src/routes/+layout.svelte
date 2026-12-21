@@ -8,7 +8,8 @@
     import ButtonComponent from '#lib/components/ButtonComponent.svelte';
     import CollapsedButtonComponent from '#lib/components/CollapsedButtonComponent.svelte';
     import WaterComponent from '#lib/components/WaterComponent.svelte';
-	import SignupTestComponent from '#lib/components/signupComponent.svelte';
+	import SignupComponent from '#lib/components/SignupComponent.svelte';
+    import signupState from '#lib/modules/signup-state.svelte.js';
 
 	let { data, children } = $props();
 
@@ -38,6 +39,7 @@
 <svelte:head>
 	<title>GooFans</title>
 	<link rel="icon" href={favicon} />
+
 	<meta property="og:site_name" content="GooFans" />
   	<meta property="og:title" content="GooFans" />
 	<meta property="og:description" content="A community website for World of Goo fans: download new levels, mods and tools, and read resources on how to develop your own." />
@@ -108,10 +110,10 @@
 					</li>
 				{:else}
 					<li>
-						<ButtonComponent href="/login" type="account">Login</ButtonComponent>
+						<ButtonComponent type="account" onclick={_ => signupState.active = 'login'}>Login</ButtonComponent>
 					</li>
 					<li>
-						<ButtonComponent href="/signup" type="account">Signup</ButtonComponent>
+						<ButtonComponent type="account" onclick={_ => signupState.active = 'signup'}>Signup</ButtonComponent>
 					</li>
 				{/if}
 			</ul>
@@ -125,18 +127,36 @@
 		<div id="bottom" class="bottom" style:background-image="url(/src/lib/assets/themes/{theme.id}/bottom.png)"></div>
 	</div>
 
-<SignupTestComponent/>
-<WaterComponent/>
+<SignupComponent />
+<WaterComponent />
 <footer>footer text foo bar lorem ipsum</footer>
 
 <style>
 	@font-face {
-		font-family: SignPainter;
-		src: url(../lib/assets/fonts/TCCEB.TTF)
+		font-family: 'Jost';
+		src: url(/fonts/Jost.ttf);
+		font-weight: 100 900;
+		font-style: normal;
+	}
+	@font-face {
+		font-family: 'Jost';
+		src: url(/fonts/Jost-Italic.ttf);
+		font-weight: 100 900;
+		font-style: italic;
+	}
+
+	:global(:root) {
+		font-size: 13.5px;
 	}
 
 	:global(*) {
-		font-family: SignPainter;
+		font-family: "Jost";
+		font-weight: 600;
+		letter-spacing: -0.03em;
+	}
+
+	:global(b, strong) {
+		font-weight: 800;
 	}
 
 	/* Background OBV! */

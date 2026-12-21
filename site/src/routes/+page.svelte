@@ -18,7 +18,7 @@
     });
 </script>
 
-<span>Status: {status}</span><br />
+<span>Status: {status} <b>bold text</b></span><br />
 
 <span>flag <FlagComponent country="eu" /></span><br>
 

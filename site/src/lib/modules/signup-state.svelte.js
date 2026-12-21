@@ -1,5 +1,6 @@
 const signupState = new class SignupState {
-    active = $state(false)
+    /** @type {null | 'signup' | 'login'} */
+    active = $state(null)
 }
 
 export default signupState;

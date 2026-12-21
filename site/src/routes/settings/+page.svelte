@@ -10,12 +10,12 @@
     onMount(async () => {
         try {
             instance = await GooFansInstance();
-            if (!instance.sessionId) signupState.active = true;
+            if (!instance.sessionId) signupState.active = 'login';
         } catch (e) {}
     });
 </script>
 
-{#if instance}
+{#if instance && instance.sessionId}
     Theme: <select onchange={e => theme.setTheme(e.target.value)} value={theme.id}>
         {#each themes.entries() as [id, object]}
             <option value={id}>{object.name}</option>

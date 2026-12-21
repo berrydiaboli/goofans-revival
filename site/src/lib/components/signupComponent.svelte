@@ -13,7 +13,6 @@
     onMount(async () => {
         try {
             instance = await GooFansInstance();
-            if (instance.sessionId) window.location.href = '/';
         } catch (e) {}
     });
 
@@ -31,29 +30,47 @@
             if (e instanceof Error) error = e.message;
         }
     }
+
+    async function login() {
+        if (!instance) return;
+        
+        try {
+            error = "";
+            await instance.login(username, password);
+            window.location.reload();
+        } catch (e) {
+            if (e instanceof Error) error = e.message;
+        }
+    }
 </script>
-<div class="background">
-    <div class="signpost">
-        <img src="/src/lib/assets/img/signpoststick.png" alt="signpoststick">
-        <div class="forum">
-        <!-- for JWKlong us the if statement for if they wanna log in or sign up by which button they press! -->
-        <!-- Note 2: I think it's best if we also get email for once we get an email system up we can make use of it to verify their accounts-->
-            <h1>Let's help you get set up! -The SignPainter</h1>
-            <div class="input">
-                <label>Username <input type="text" bind:value={username}/></label>
-
-                <!-- need a bind value for email and emailconfirm -->
-                <label>Email <input type="text"/></label>
-                <label>Confirm Email <input type="text"/></label>
-
-                <label>Password <input type="password" bind:value={password}/></label>
-                <label>Repeat Password <input type="password" bind:value={passwordConfirm}/></label>
-                <button onclick={signup}><p>Sign Up</p></button>
+{#if signupState.active}
+    <div class="background">
+        <div class="signpost">
+            <!-- TODO: add way to switch between login and sign up from the sign post itself -->
+            <img src="/src/lib/assets/img/signpoststick.png" alt="signpoststick">
+            <div class="forum">
+                <button onclick={() => signupState.active = null}><p>Close</p></button>
+                {#if signupState.active === 'signup'}
+                    <h1>Let's help you get set up! -The SignPainter</h1>
+                    <div class="input">
+                        <label>Username <input type="text" bind:value={username} minlength="3" maxlength="20"/></label>
+                        <label>Password <input type="password" bind:value={password} minlength="8" maxlength="64"/></label>
+                        <label>Repeat Password <input type="password" bind:value={passwordConfirm} minlength="8" maxlength="64"/></label>
+                        <button onclick={signup}><p>Sign Up</p></button>
+                    </div>
+                {:else}
+                    <h1>Let's help you get set up! -The SignPainter</h1>
+                    <div class="input">
+                        <label>Username <input type="text" bind:value={username} minlength="3" maxlength="20"/></label>
+                        <label>Password <input type="password" bind:value={password} minlength="8" maxlength="64"/></label>
+                        <button onclick={login}><p>Log In</p></button>
+                    </div>
+                {/if}
+                <span class="error">{error}</span>
             </div>
-            <span class="error">{error}</span>
-            </div>
+        </div>
     </div>
-</div>
+{/if}
 <style>
     @keyframes signpostgoingupanim {
         0% {
@@ -96,14 +113,14 @@
         background-size: cover;
         width: 1011px;
         height: 645px;
-        -webkit-text-stroke: 4px rgba(0, 0, 0, 0.25);
         position: relative;
         z-index: 14;
         h1 {
             margin-top: 10px;
             padding-top: 45px;
             text-align: center;
-            padding-bottom: 5px;
+            padding-bottom: 50px;
+            font-weight: 800;
         }
         .input {
             margin:45px;
@@ -113,6 +130,7 @@
                 display:flex;
                 padding: 10px;
                 font-size: 2em;
+                font-weight: 800;
                 input {
                     margin-left: -10px;
                     background-color: rgba(239, 239, 239, 0);
@@ -125,7 +143,7 @@
                     -webkit-text-stroke: 4px rgba(0, 0, 0, 0);
                     font-size: 0.75em;
                     background-image: url(/src/lib/assets/img/gooeyinput.png);
-                    background-size: cover;
+                    background-size: contain;
                     background-repeat: no-repeat;
                     margin-left: auto;
                     margin-right: 0;
