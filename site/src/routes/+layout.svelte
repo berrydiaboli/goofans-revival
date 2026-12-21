@@ -155,7 +155,7 @@
 		letter-spacing: -0.03em;
 	}
 
-	:global(b) {
+	:global(b, strong) {
 		font-weight: 800;
 	}
 

@@ -1,5 +1,5 @@
 <script>
-    import { User } from '@goofans/api';
+    import GooFans, { User } from '@goofans/api';
     import { BACKEND_URL } from '$app/env/public';
     import { onMount } from 'svelte';
     import GooFansInstance from '#lib/modules/goofans-instance.js';
@@ -9,8 +9,8 @@
     import MarkdownComponent from '#lib/components/MarkdownComponent.svelte';
 
     const { data } = $props();
-    const user = $derived(new User(data.user));
-    let avatarURL = $derived(`${BACKEND_URL}/users/getAvatar?userId=${user.id}`);
+    const user = $derived(new User(data.user, new GooFans(BACKEND_URL)));
+    let avatarURL = $derived(user.getAvatarURL());
 
     /** @type {import('@goofans/api').default?} */
     let instance = null;
@@ -43,6 +43,10 @@
     async function setCountry(country) {
         await instance.setCountry(country);
     }
+
+    async function setBio(bio) {
+        await instance.setBio(bio);
+    }
 </script>
 
 <svelte:head>
@@ -71,7 +75,12 @@
             {/if}
         </h1>
         <i>joined {new Date(user.creationDate).toDateString()}</i>
-        <MarkdownComponent content={user.bio} />
+        <MarkdownComponent
+            content={user.bio}
+            editable={userinfo && userinfo.id === user.id}
+            maxlength="1000"
+            onsubmit={setBio}
+        />
     </div>
 </div>
 
@@ -85,6 +94,10 @@
         .avatar {
             width: 128px;
             border-radius: 8px;
+        }
+
+        div {
+            width: 100%;
         }
 
         h1 {

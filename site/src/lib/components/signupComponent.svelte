@@ -113,7 +113,6 @@
         background-size: cover;
         width: 1011px;
         height: 645px;
-        -webkit-text-stroke: 4px rgba(0, 0, 0, 0.25);
         position: relative;
         z-index: 14;
         h1 {
@@ -121,6 +120,7 @@
             padding-top: 45px;
             text-align: center;
             padding-bottom: 50px;
+            font-weight: 800;
         }
         .input {
             margin:45px;
@@ -130,6 +130,7 @@
                 display:flex;
                 padding: 10px;
                 font-size: 2em;
+                font-weight: 800;
                 input {
                     margin-left: -10px;
                     background-color: rgba(239, 239, 239, 0);

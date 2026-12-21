@@ -1,5 +1,8 @@
 export default class User {
-    constructor(data) {
+    constructor(data, goofans) {
+        /** @type {import('./GooFans.js').default} */
+        this._goofans = goofans;
+
         /** @type {string} */
         this.id = data.id;
         /** @type {string} */
@@ -26,6 +29,6 @@ export default class User {
     }
 
     getAvatarURL() {
-        return 
+        return `${this._goofans.url}/users/getAvatar?userId=${this.id}`;
     }
 }

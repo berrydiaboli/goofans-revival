@@ -12,7 +12,7 @@ export default function ({ app, db }) {
 
         if (
             !req.body ||
-            !req.body.bio || typeof req.body.bio !== 'string' || req.body.bio.length > 500
+            !req.body.bio || typeof req.body.bio !== 'string' || req.body.bio.length > 1000
         ) {
             res.status(400).json({error: "Invalid parameters"});
             return;
