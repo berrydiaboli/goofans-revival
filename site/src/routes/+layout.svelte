@@ -39,6 +39,7 @@
 <svelte:head>
 	<title>GooFans</title>
 	<link rel="icon" href={favicon} />
+
 	<meta property="og:site_name" content="GooFans" />
   	<meta property="og:title" content="GooFans" />
 	<meta property="og:description" content="A community website for World of Goo fans: download new levels, mods and tools, and read resources on how to develop your own." />
@@ -132,12 +133,30 @@
 
 <style>
 	@font-face {
-		font-family: SignPainter;
-		src: url(../lib/assets/fonts/TCCEB.TTF)
+		font-family: 'Jost';
+		src: url(/fonts/Jost.ttf);
+		font-weight: 100 900;
+		font-style: normal;
+	}
+	@font-face {
+		font-family: 'Jost';
+		src: url(/fonts/Jost-Italic.ttf);
+		font-weight: 100 900;
+		font-style: italic;
+	}
+
+	:global(:root) {
+		font-size: 13.5px;
 	}
 
 	:global(*) {
-		font-family: SignPainter;
+		font-family: "Jost";
+		font-weight: 600;
+		letter-spacing: -0.03em;
+	}
+
+	:global(b) {
+		font-weight: 800;
 	}
 
 	/* Background OBV! */
