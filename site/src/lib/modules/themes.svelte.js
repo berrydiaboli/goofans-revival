@@ -36,7 +36,7 @@ export const themes = new Map([
         accountBackground: 'rgb(59, 84, 81)'
     }],
     ['tomorrowCorp', {
-        name: 'Tomorrow Corperation',
+        name: 'Tomorrow Corporation',
         backgroundStyle: `url(${(await import('#lib/assets/themes/tomorrowCorp/bg.png')).default})`,
         defaultButtonColor: '#9cb65c',
         accountButtonColor: '#8c8fc2',
