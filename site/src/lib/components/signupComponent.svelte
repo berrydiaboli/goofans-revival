@@ -37,12 +37,12 @@
         <img src="/src/lib/assets/img/signpoststick.png" alt="signpoststick">
         <div class="forum">
         <!-- for JWKlong us the if statement for if they wanna log in or sign up by which button they press! -->
-            <h1>Use the signpainter to sign up! -The SignPainter</h1>
+            <h1>Let's help you get set up! -The SignPainter</h1>
             <div class="input">
                 <label>Username <input type="text" bind:value={username}/></label>
                 <label>Password <input type="password" bind:value={password}/></label>
                 <label>Repeat Password <input type="password" bind:value={passwordConfirm}/></label>
-                <button onclick={signup}>Sign Up</button>
+                <button onclick={signup}><p>Sign Up</p></button>
             </div>
             <span class="error">{error}</span>
             </div>
@@ -61,28 +61,12 @@
         }
     }
 
-    @keyframes bgAnimation {
-        0% {
-            background-position: 0 0;
-        }
-        100% {
-            background-position: 100% 0;
-        }
-    }
-
-
     .background {
         width: 100%;
         height: 100%;
         position: fixed;
         z-index: 15;
         background-color: rgba(0, 0, 0, 0.5);
-        background-image: url(/src/lib/assets/img/tileIvy.png);
-        background-size: 20%;
-        animation-name: bgAnimation;
-        animation-duration: 30s;
-        animation-iteration-count: infinite;
-        animation-timing-function: linear;
         top: 0;
         display: flex;
         padding-top: 100px;
@@ -110,38 +94,57 @@
         position: relative;
         z-index: 14;
         h1 {
-            margin-left: 40px;
             margin-top: 10px;
             padding-top: 45px;
+            text-align: center;
+            padding-bottom: 50px;
         }
         .input {
             margin:45px;
+            width: 550px;
+            margin: 0 auto;
             label {
                 display:flex;
                 padding: 10px;
-                font-size: 1.5em;
+                font-size: 2em;
                 input {
-                    margin-left: 10px;
-                    background-color: rgba(239, 239, 239, 0.25);
+                    margin-left: -10px;
+                    background-color: rgba(239, 239, 239, 0);
                     border-radius: 3px;
                     border-color: rgba(0, 0, 0, 0.75);
                     border-width: 2px;
-                    border-style: solid;
+                    border-style: none;
+                    height: 39px;
                     padding: 5px;
                     -webkit-text-stroke: 4px rgba(0, 0, 0, 0);
                     font-size: 0.75em;
+                    background-image: url(/src/lib/assets/img/gooeyinput.png);
+                    background-size: cover;
+                    background-repeat: no-repeat;
+                    margin-left: auto;
+                    margin-right: 0;
                 }
             }
         }
         button {
+            margin-top: 50px;
             float: right;
-            width: 100px;
-            height: 50px;
-            font-size: x-large;
-            background-color: #C4A484;
-            border-radius: 10px;
-            border-style: solid;
-            border-color: rgba(0, 0, 0, 0.5);
+            width: 145px;
+            height: 175px;
+            color: white;
+            font-size: 2em;
+            text-align: center;
+            background-color: #00000000;
+            -webkit-text-stroke: 4px rgba(0, 0, 0, 0);
+            border-style: none;
+            background-image: url(/src/lib/assets/img/buttonsubmit.png);
+            background-size: cover;
+            p {
+                transform: translateY(-10px);
+            }
+        }
+        button:hover {
+            filter: brightness(200%) contrast(80%);
         }
 
     }
