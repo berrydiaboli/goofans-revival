@@ -76,7 +76,8 @@ returns info of the current user
 {
     "id": "0",
     "username": "username",
-    "country": "XX" // possibly null
+    "country": "XX", // possibly null,
+    "role": "" // either "", "moderator" or "admin"
 }
 ```
 

@@ -7,8 +7,8 @@ export default class User {
         this.id = data.id;
         /** @type {string} */
         this.username = data.username;
-        /** @type {boolean} */
-        this.isAdmin = data.isAdmin;
+        /** @type {'' | 'moderator' | 'admin'} */
+        this.role = data.role;
         /** @type {number} */
         this.creationDate = data.creationDate;
         /** @type {string} */

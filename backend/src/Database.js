@@ -8,7 +8,7 @@ import * as Minio from "minio";
  * @typedef {Object} UserObject
  * @property {string} id
  * @property {string} username
- * @property {boolean} isAdmin
+ * @property {string} role
  * @property {number} creationDate
  * @property {string} bio
  * @property {string?} country
@@ -104,7 +104,7 @@ export default class Database {
      */
     async getUserById(id) {
         const row = (await this.pool.query(`
-            SELECT id, username, is_admin, creation_date, bio, country
+            SELECT id, username, role, creation_date, bio, country
             FROM users
             WHERE id = $1
         `, [id])).rows[0];
@@ -112,7 +112,7 @@ export default class Database {
         return row ? {
             id: row.id,
             username: row.username,
-            isAdmin: row.is_admin,
+            role: row.role,
             creationDate: Number(row.creation_date),
             bio: row.bio,
             country: row.country ?? null

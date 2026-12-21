@@ -11,7 +11,8 @@ export default function ({ app, db }) {
         res.status(200).json({
             id: session.id,
             username: session.username,
-            country: session.country
+            country: session.country,
+            role: session.role
         });
     });
 }

@@ -13,14 +13,8 @@ export const up = (pgm) => {
 
     pgm.createTable('sessions', {
         id: { type: 'text', primaryKey: true },
-        user_id: {
-            type: 'bigint',
-            notNull: true,
-            references: '"users"(id)',
-            onDelete: 'CASCADE',
-        },
+        user_id: { type: 'bigint', notNull: true, references: 'users(id)', onDelete: 'CASCADE' },
         expires_at: { type: 'bigint', notNull: true },
     });
-
     pgm.createIndex('sessions', 'user_id');
 };

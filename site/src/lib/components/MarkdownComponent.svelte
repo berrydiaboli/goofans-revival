@@ -18,7 +18,6 @@
 
 <div>
     {#if !editing}
-        <p>Profile Description</p>
         <div class="renderedText">
             {@html md.render(content)}
         </div>
@@ -45,7 +44,7 @@
     }
 
     div {
-        width: 100%;
+        width: fit-content;
     }
     p {
         margin: 5px;
@@ -70,7 +69,7 @@
         border: none;
         border-bottom: 2px solid #0008;
         border-radius: 3px;
-        padding: 15px 0px 15px 10px;
+        padding: 15px 10px;
         margin-bottom: 10px;
     }
 </style>

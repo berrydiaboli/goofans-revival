@@ -89,6 +89,7 @@
 <style>
     .header {
         padding: 16px;
+        padding-top: 6px;
         display: flex;
         gap: 16px;
         align-items: flex-start;
