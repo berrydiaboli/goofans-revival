@@ -75,12 +75,14 @@
             {/if}
         </h1>
         <i>joined {new Date(user.creationDate).toDateString()}</i>
+        <div>
         <MarkdownComponent
             content={user.bio}
             editable={userinfo && userinfo.id === user.id}
             maxlength="1000"
             onsubmit={setBio}
         />
+        </div>
     </div>
 </div>
 
@@ -90,10 +92,15 @@
         display: flex;
         gap: 16px;
         align-items: flex-start;
+        background-color: rgba(0, 0, 0, 0.15);
+        border-bottom: rgba(0, 0, 0, 0.5) solid 3px;
 
         .avatar {
-            width: 128px;
+            min-width: 128px;
             border-radius: 8px;
+            margin-top: 10px;
+            background-color: rgb(235, 235, 235);
+            aspect-ratio: 1;
         }
 
         div {
@@ -113,6 +120,7 @@
         .upload {
             position: absolute;
             width: 128px;
+            margin-top: 10px;
             aspect-ratio: 1;
             backdrop-filter: brightness(0.5) blur(8px);
             border-radius: 8px;

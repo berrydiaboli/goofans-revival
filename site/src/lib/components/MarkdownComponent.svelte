@@ -18,7 +18,10 @@
 
 <div>
     {#if !editing}
-        {@html md.render(content)}
+        <p>Profile Description</p>
+        <div class="renderedText">
+            {@html md.render(content)}
+        </div>
     {:else}
         <textarea bind:value={editContent} maxlength={maxlength}></textarea>
     {/if}
@@ -44,7 +47,9 @@
     div {
         width: 100%;
     }
-
+    p {
+        margin: 5px;
+    }
     textarea {
         width: 100%;
         field-sizing: content;
@@ -58,5 +63,14 @@
         display: flex;
         align-items: center;
         gap: 5px;
+    }
+
+    .renderedText {
+        background-color: rgba(255, 255, 255, 0.471);
+        border: none;
+        border-bottom: 2px solid #0008;
+        border-radius: 3px;
+        padding: 15px 0px 15px 10px;
+        margin-bottom: 10px;
     }
 </style>

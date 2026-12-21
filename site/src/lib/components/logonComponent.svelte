@@ -67,7 +67,7 @@
                         <button onclick={() => signupState.active = null}><p>Close</p></button>
                     </div>
                 {/if}
-                <span class="error">{error}</span>
+                <p class="error">{error}</p>
             </div>
         </div>
     </div>
@@ -176,7 +176,7 @@
     .error {
         color: #f00;
         font-size: 1.5em;
-        text-align: center;
-        margin-left: 240px;
+        padding-top: 55px;
+        margin-left: 220px;
     }
 </style>
