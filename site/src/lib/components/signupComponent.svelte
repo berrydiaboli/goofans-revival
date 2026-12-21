@@ -37,9 +37,15 @@
         <img src="/src/lib/assets/img/signpoststick.png" alt="signpoststick">
         <div class="forum">
         <!-- for JWKlong us the if statement for if they wanna log in or sign up by which button they press! -->
+        <!-- Note 2: I think it's best if we also get email for once we get an email system up we can make use of it to verify their accounts-->
             <h1>Let's help you get set up! -The SignPainter</h1>
             <div class="input">
                 <label>Username <input type="text" bind:value={username}/></label>
+
+                <!-- need a bind value for email and emailconfirm -->
+                <label>Email <input type="text"/></label>
+                <label>Confirm Email <input type="text"/></label>
+
                 <label>Password <input type="password" bind:value={password}/></label>
                 <label>Repeat Password <input type="password" bind:value={passwordConfirm}/></label>
                 <button onclick={signup}><p>Sign Up</p></button>
@@ -97,7 +103,7 @@
             margin-top: 10px;
             padding-top: 45px;
             text-align: center;
-            padding-bottom: 50px;
+            padding-bottom: 5px;
         }
         .input {
             margin:45px;
@@ -127,7 +133,7 @@
             }
         }
         button {
-            margin-top: 50px;
+            margin-top: 10px;
             float: right;
             width: 145px;
             height: 175px;
