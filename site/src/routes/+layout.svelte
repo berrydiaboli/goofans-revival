@@ -52,7 +52,7 @@
 					<CollapsedButtonComponent title="GooFans" href="/">
 						<ButtonComponent type="collapsed">Leaderboards</ButtonComponent>
 						<ButtonComponent type="collapsed">News & Updates</ButtonComponent>
-						<ButtonComponent type="collapsed" href="https://discord.gg/6bGsMwTfRH">Discord</ButtonComponent>
+						<ButtonComponent type="collapsed" href="https://discord.goofans.net/">Discord</ButtonComponent>
 						<ButtonComponent type="collapsed" href="https://goofans.com">Old GooFans</ButtonComponent>
 					</CollapsedButtonComponent>
 				</li>
@@ -125,7 +125,7 @@
 		<div id="bottom" class="bottom" style:background-image="url(/src/lib/assets/themes/{theme.id}/bottom.png)"></div>
 	</div>
 
-<!-- <SignupTestComponent/> -->
+<SignupTestComponent/>
 <WaterComponent/>
 <footer>footer text foo bar lorem ipsum</footer>
 
