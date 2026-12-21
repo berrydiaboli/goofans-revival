@@ -90,7 +90,7 @@ sets your bio
 example body:
 ```js
 {
-    "bio": "hello this is my biography" // max length 500
+    "bio": "hello this is my biography" // max length 1000
 }
 ```
 
