@@ -8,8 +8,8 @@
     import ButtonComponent from '#lib/components/ButtonComponent.svelte';
     import CollapsedButtonComponent from '#lib/components/CollapsedButtonComponent.svelte';
     import WaterComponent from '#lib/components/WaterComponent.svelte';
-	import SignupComponent from '#lib/components/SignupComponent.svelte';
-    import signupState from '#lib/modules/signup-state.svelte.js';
+	import LogonComponent from '#lib/components/logonComponent.svelte';
+    import logonState from '#lib/modules/logon-state.svelte.js';
 
 	let { data, children } = $props();
 
@@ -110,10 +110,10 @@
 					</li>
 				{:else}
 					<li>
-						<ButtonComponent type="account" onclick={_ => signupState.active = 'login'}>Login</ButtonComponent>
+						<ButtonComponent type="account" onclick={_ => logonState.active = 'login'}>Login</ButtonComponent>
 					</li>
 					<li>
-						<ButtonComponent type="account" onclick={_ => signupState.active = 'signup'}>Signup</ButtonComponent>
+						<ButtonComponent type="account" onclick={_ => logonState.active = 'signup'}>Signup</ButtonComponent>
 					</li>
 				{/if}
 			</ul>
@@ -127,7 +127,7 @@
 		<div id="bottom" class="bottom" style:background-image="url(/src/lib/assets/themes/{theme.id}/bottom.png)"></div>
 	</div>
 
-<SignupComponent />
+<LogonComponent />
 <WaterComponent />
 <footer>footer text foo bar lorem ipsum</footer>
 

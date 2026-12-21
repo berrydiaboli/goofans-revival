@@ -1,6 +1,6 @@
 <script>
     import GooFansInstance from "#lib/modules/goofans-instance.js";
-    import signupState from "#lib/modules/signup-state.svelte.js";
+    import signupState from "#lib/modules/logon-state.svelte.js";
     import { theme, themes } from "#lib/modules/themes.svelte.js";
     import { onMount } from "svelte";
 

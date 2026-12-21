@@ -1,6 +1,6 @@
-const signupState = new class SignupState {
+const logonState = new class LogonState {
     /** @type {null | 'signup' | 'login'} */
     active = $state(null)
 }
 
-export default signupState;
+export default logonState;
