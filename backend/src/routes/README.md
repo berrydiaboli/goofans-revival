@@ -1,5 +1,12 @@
 # Routes
 
+too lazy to write this for all of them but if theres a 4xx or 5xx error itll return something like this
+```js
+{
+    "error": "error message"
+}
+```
+
 ## `GET /`
 returns an object, use to check server is working and such
 ```js
@@ -7,6 +14,13 @@ returns an object, use to check server is working and such
     "ok": true,
     "uptime": 1.23 // in seconds
 }
+```
+
+## `GET /admin/getUserReports`
+returns a UserObject from the given id
+
+```js
+{ /* Database.safeUserObject(UserObject) */ }
 ```
 
 ## `POST /auth/createAccount/`
@@ -20,19 +34,7 @@ example body:
 }
 ```
 
-example responses:
-```js
-// 201
-{
-    "created": true
-}
-
-// 400/409
-{
-    "created": false,
-    "error": "error message"
-}
-```
+returns nothing (204) when successful
 
 ## `POST /auth/login/`
 logs in
@@ -71,6 +73,17 @@ returns a UserObject from the given id
 
 ```js
 { /* Database.safeUserObject(UserObject) */ }
+```
+
+## `POST /users/reportUser`
+reports the given user, you cannot report the same user more than once to prevent spam n stuff
+
+example body:
+```js
+{
+    "userId": "0", // user you want to report
+    "reason": "i dont like them" // length between 3 and 200
+}
 ```
 
 ## `GET /users/me/getSession`

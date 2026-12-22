@@ -1,13 +1,9 @@
+import { requireSession } from "../../../util.js";
+
 export default function ({ app, db }) {
-    app.get('/users/me/getSession', async (req, res) => {
-        const sessionId = req.cookies?.sessionId;
-        const session = sessionId ? await db.getSession(sessionId) : null;
+    app.get('/users/me/getSession', requireSession(db), async (req, res) => {
+        const user = req.user;
 
-        if (!session) {
-            res.status(401).json({ error: 'Not logged in' });
-            return;
-        }
-
-        res.status(200).json(db.safeUserObject(session, session));
+        res.status(200).json(db.safeUserObject(user, user));
     });
 }

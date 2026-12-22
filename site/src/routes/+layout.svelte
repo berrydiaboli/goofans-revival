@@ -1,5 +1,5 @@
 <script>
-	import favicon from '#lib/assets/favicon.svg';
+	import favicon from '#lib/assets/favicon.png';
 
     import GooFansInstance from "#lib/modules/goofans-instance.js";
     import { onMount } from "svelte";
@@ -8,7 +8,7 @@
     import ButtonComponent from '#lib/components/ButtonComponent.svelte';
     import CollapsedButtonComponent from '#lib/components/CollapsedButtonComponent.svelte';
     import WaterComponent from '#lib/components/WaterComponent.svelte';
-	import LogonComponent from '#lib/components/logonComponent.svelte';
+	import LogonComponent from '#lib/components/LogonComponent.svelte';
     import logonState from '#lib/modules/logon-state.svelte.js';
 
 	let { data, children } = $props();

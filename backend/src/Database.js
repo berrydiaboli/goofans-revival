@@ -27,6 +27,15 @@ import * as Minio from "minio";
  * @typedef {UserObject & Omit<SessionObject, 'userId'>} SessionUserObject
  */
 
+/**
+ * @typedef {Object} UserReportObject
+ * @property {string} id
+ * @property {string} reporterId
+ * @property {string} reportedId
+ * @property {string} reason
+ * @property {string} creationDate
+ */
+
 function hashPassword(password) {
     return crypto.hash('sha256', password);
 }
@@ -73,31 +82,22 @@ export default class Database {
     /** 
      * @param {string} username 
      * @param {string} password 
-     * @returns {boolean} created
      */
     async createUser(username, password) {
         const wogcId = crypto.randomBytes(16).toString('hex');
         const passwordHash = hashPassword(password);
 
-        try {
-            await this.pool.query(`INSERT INTO users (
-                wogc_id,
-                username,
-                password_hash,
-                creation_date
-            ) VALUES ($1, $2, $3, $4)`, [
-                wogcId,
-                username,
-                passwordHash,
-                Date.now()
-            ]);
-            return true;
-        } catch (e) {
-            if (e?.code === '23505') { // duplicate key -> username already exists
-                return false;
-            }
-            throw e;
-        }
+        await this.pool.query(`INSERT INTO users (
+            wogc_id,
+            username,
+            password_hash,
+            creation_date
+        ) VALUES ($1, $2, $3, $4)`, [
+            wogcId,
+            username,
+            passwordHash,
+            Date.now()
+        ]);
     }
 
     /**
@@ -181,7 +181,7 @@ export default class Database {
 
     /**
      * @param {string} userId
-     * @returns {SessionUserObject | null}
+     * @returns {SessionUserObject?}
      */
     async createSession(userId) {
         const user = await this.getUserById(userId);
@@ -300,6 +300,47 @@ export default class Database {
             SET bio = $2
             WHERE id = $1
         `, [userId, bio]);
+    }
+
+    /**
+     * @param {string} reporterId 
+     * @param {string} reportedId 
+     * @param {string} reason
+     */
+    async reportUser(reporterId, reportedId, reason) {
+        await this.pool.query(`INSERT INTO user_reports (
+            reporter_id,
+            reported_id,
+            reason,
+            creation_date
+        ) VALUES ($1, $2, $3, $4)`, [
+            reporterId,
+            reportedId,
+            reason,
+            Date.now()
+        ]);
+    }
+
+    async getUserReports(page = 0, pageSize = 20) {
+        const rows = (await this.pool.query(`
+            SELECT
+                id,
+                reporter_id,
+                reported_id,
+                reason,
+                creation_date
+            FROM user_reports
+            ORDER BY creation_date DESC, id DESC
+            LIMIT $1 OFFSET $2
+        `, [pageSize, page * pageSize])).rows;
+
+        return rows.map(row => ({
+            id: row.id,
+            reporterId: row.reporter_id,
+            reportedId: row.reported_id,
+            reason: row.reason,
+            creationDate: Number(row.creation_date)
+        }));
     }
 
     async close() {

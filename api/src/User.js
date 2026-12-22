@@ -28,11 +28,20 @@ export default class User {
         };
     }
 
-    isMyself() {
-        
-    }
-
     getAvatarURL() {
         return `${this._goofans.url}/users/getAvatar?userId=${this.id}`;
+    }
+
+    /**
+     * @param {string} reason 
+     */
+    async report(reason) {
+        await this._goofans._request('/users/reportUser', {
+            method: 'POST',
+            body: {
+                userId: this.id,
+                reason
+            }
+        })
     }
 }

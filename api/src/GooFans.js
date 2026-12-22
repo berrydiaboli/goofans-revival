@@ -142,7 +142,15 @@ export default class GooFans {
     async getUser(id) {
         try {
             const res = await this._request(`/users/getUser?userId=${id}`);
-            return new User(res);
+            return new User(res, this);
         } catch (e) {}
+    }
+
+    /**
+     * moderator only
+     * @param {number} page
+     */
+    async getUserReports(page = 0) {
+        return await this._request(`/admin/getUserReports?page=${page}`);
     }
 }

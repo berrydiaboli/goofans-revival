@@ -1,5 +1,6 @@
 import multer from 'multer';
 import { validAvatarMimes } from '@goofans/shared';
+import { requireSession } from '../../../util.js';
 
 const avatarUpload = multer({
     storage: multer.memoryStorage(),
@@ -18,14 +19,8 @@ const avatarUpload = multer({
 });
 
 export default function ({ app, db }) {
-    app.post('/users/me/setAvatar', async (req, res) => {
-        const sessionId = req.cookies?.sessionId;
-        const session = sessionId ? await db.getSession(sessionId) : null;
-
-        if (!session) {
-            res.status(401).json({ error: 'Not logged in' });
-            return;
-        }
+    app.post('/users/me/setAvatar', requireSession(db), async (req, res) => {
+        const user = req.user;
 
         avatarUpload.single('avatar')(req, res, async (err) => {
             if (err) {
@@ -48,7 +43,7 @@ export default function ({ app, db }) {
             }
 
             try {
-                await db.setAvatar(session.id, req.file.buffer, req.file.mimetype);
+                await db.setAvatar(user.id, req.file.buffer, req.file.mimetype);
                 res.status(204).end();
             } catch (err2) {
                 console.error(err2);

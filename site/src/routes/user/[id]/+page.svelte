@@ -7,6 +7,7 @@
     import FlagComponent from '#lib/components/FlagComponent.svelte';
     import FlagPickerComponent from '#lib/components/FlagPickerComponent.svelte';
     import MarkdownComponent from '#lib/components/MarkdownComponent.svelte';
+    import ButtonComponent from '#lib/components/ButtonComponent.svelte';
 
     const { data } = $props();
     const user = $derived(new User(data.user, new GooFans(BACKEND_URL)));
@@ -73,14 +74,17 @@
             {/if}
         </h1>
         <i>joined {new Date(user.creationDate).toDateString()}</i>
-        <div>
+        <div class="buttons">
+            {#if !instance?.myself || instance.myself.id !== user.id}
+                <ButtonComponent type="critical" href="/user/{user.id}/report">Report</ButtonComponent>
+            {/if}
+        </div>
         <MarkdownComponent
             content={user.bio}
             editable={instance?.myself && instance.myself.id === user.id}
             maxlength="1000"
             onsubmit={setBio}
         />
-        </div>
     </div>
 </div>
 
@@ -105,6 +109,15 @@
 
         div {
             width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            &.buttons {
+                flex-direction: row;
+                gap: 8px;
+                margin-bottom: 8px;
+            }
         }
 
         h1 {

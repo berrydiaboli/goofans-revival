@@ -36,3 +36,5 @@ pnpm start
 
 # Credits
 Flag icons are taken from https://github.com/rangoo94/famfamfam-flags
+
+Favicon by [Xowerr](https://github.com/xowy64)

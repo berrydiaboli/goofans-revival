@@ -2,7 +2,7 @@ export default function ({ app, db }) {
     app.get('/users/getUser', async (req, res) => {
         const userId = String(req.query.userId ?? '').trim();
 
-        if (!userId || !userId.match(/^[0-9+]+$/)) {
+        if (!userId || !userId.match(/^[1-9][0-9]*$/)) {
             res.status(400).json({ error: 'Invalid parameters' });
             return;
         }
