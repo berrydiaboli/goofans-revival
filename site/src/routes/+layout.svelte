@@ -105,6 +105,9 @@
 							<ButtonComponent type="collapsed" href="/user/{userinfo.id}">Profile</ButtonComponent>
 							<ButtonComponent type="collapsed">My Addins</ButtonComponent>
 							<ButtonComponent type="collapsed" href="/settings">Settings</ButtonComponent>
+							{#if userinfo.role !== ''}
+								<ButtonComponent type="account" href="/panel">Panel</ButtonComponent>
+							{/if}
 							<ButtonComponent type="critical" onclick={logOut}>Log Out</ButtonComponent>
 						</CollapsedButtonComponent>
 					</li>

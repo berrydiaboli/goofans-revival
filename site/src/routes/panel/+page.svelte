@@ -6,29 +6,26 @@
 
     /** @type {import('@goofans/api').default?} */
     let instance = $state(null);
-    let role = $state(null);
+	let userinfo = $state(null);
 
     onMount(async () => {
         try {
             instance = await GooFansInstance();
             if (!instance.sessionId) signupState.active = 'login';
-            else {
-                role = (await instance.getMyInfo()).role;
-                console.log(role);
-            }
+            else userinfo = await instance.getMyInfo();
         } catch (e) {}
     });
 </script>
 
-<div class="container">
-    {#if role !== null}
-        {#if role === ''}
+{#if userinfo}
+    <div class="container">
+        {#if userinfo.role === ''}
             <div style="width: 100%; text-align: center;">you are not a moderator shoo</div>
         {:else}
-            <div style="width: 100%; text-align: center;">you are a {role} yay</div>
+            <div style="width: 100%; text-align: center;">you are a {userinfo.role} yay</div>
         {/if}
-    {/if}
-</div>
+    </div>
+{/if}
 
 <style>
     .container {
