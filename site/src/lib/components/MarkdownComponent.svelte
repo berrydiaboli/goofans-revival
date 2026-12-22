@@ -44,18 +44,24 @@
     }
 
     div {
-        width: fit-content;
+        min-width: fit-content;
     }
     p {
         margin: 5px;
     }
     textarea {
-        width: 100%;
         field-sizing: content;
         resize: none;
         font-family: monospace;
         font-weight: 500;
         min-height: 4em;
+        background-color: #d1c8b3;
+        border: none;
+        border-bottom: 2px solid #0008;
+        border-radius: 3px;
+        padding: 15px 10px;
+        margin-bottom: 5px;
+        word-break: break-all;
     }
 
     .editButtons {
@@ -65,11 +71,12 @@
     }
 
     .renderedText {
-        background-color: rgba(255, 255, 255, 0.471);
+        background-color: #d1c8b3;
         border: none;
         border-bottom: 2px solid #0008;
         border-radius: 3px;
         padding: 15px 10px;
         margin-bottom: 10px;
+        word-break: break-all;
     }
 </style>
