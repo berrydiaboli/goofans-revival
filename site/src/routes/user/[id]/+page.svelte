@@ -13,12 +13,10 @@
     let avatarURL = $derived(user.getAvatarURL());
 
     /** @type {import('@goofans/api').default?} */
-    let instance = null;
-	let userinfo = $state(null);
+    let instance = $state(null);
     onMount(async () => {
         try {
             instance = await GooFansInstance();
-            if (instance.sessionId) userinfo = await instance.getMyInfo();
         } catch (e) {}
     });
 
@@ -60,7 +58,7 @@
 
 <div class="header">
     <img class="avatar" alt={user.username} src={avatarURL} />
-    {#if userinfo && userinfo.id === user.id}
+    {#if instance?.myself && instance.myself.id === user.id}
         <!-- svelte-ignore a11y_interactive_supports_focus -->
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <div class="upload" role="button" onclick={uploadAvatar}>Upload</div>
@@ -68,7 +66,7 @@
     <div>
         <h1>
             <span>{user.username}</span>
-            {#if userinfo && userinfo.id === user.id}
+            {#if instance?.myself && instance.myself.id === user.id}
                 <FlagPickerComponent country={user.country} onchange={setCountry} />
             {:else}
                 <FlagComponent country={user.country} />
@@ -78,7 +76,7 @@
         <div>
         <MarkdownComponent
             content={user.bio}
-            editable={userinfo && userinfo.id === user.id}
+            editable={instance?.myself && instance.myself.id === user.id}
             maxlength="1000"
             onsubmit={setBio}
         />

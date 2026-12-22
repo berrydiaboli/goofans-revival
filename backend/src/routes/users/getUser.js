@@ -13,6 +13,9 @@ export default function ({ app, db }) {
             return;
         }
 
-        res.status(200).json(user);
+        const sessionId = req.cookies?.sessionId;
+        const session = sessionId ? await db.getSession(sessionId) : null;
+
+        res.status(200).json(db.safeUserObject(user, session));
     });
 }

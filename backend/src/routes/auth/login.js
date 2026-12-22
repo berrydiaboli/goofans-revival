@@ -20,6 +20,6 @@ export default function ({ app, db }) {
             expires: new Date(session.expiresAt),
             path: '/'
         });
-        res.status(200).json(session);
+        res.status(200).json(db.safeUserObject(session, session));
     });
 }

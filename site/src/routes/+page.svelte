@@ -5,7 +5,7 @@
     import { onMount } from "svelte";
 
     /** @type {import('@goofans/api').default?} */
-    let instance = null;
+    let instance = $state(null);
     let status = $state("Waiting...");
 
     onMount(async () => {

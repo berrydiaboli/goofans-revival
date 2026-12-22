@@ -7,9 +7,12 @@ function getCookie(name) {
     if (parts.length === 2) return parts.pop().split(';').shift();
 }
 
+let instancePromise;
+
 // this does a bunch of bs for the serverside and im not too proud of it
 export default async function GooFansInstance() {
-    const instance = GooFans.create(BACKEND_URL, typeof cookieStore !== "undefined" ? (await cookieStore.get('sessionId'))?.value : null);
-    GooFansInstance = () => instance;
-    return await instance;
+    if (!instancePromise) {
+        instancePromise = (async () => GooFans.create(BACKEND_URL, typeof cookieStore !== "undefined" ? (await cookieStore.get('sessionId'))?.value : null))();
+    }
+    return await instancePromise;
 }

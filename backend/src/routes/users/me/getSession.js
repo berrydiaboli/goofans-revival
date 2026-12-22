@@ -1,5 +1,5 @@
 export default function ({ app, db }) {
-    app.get('/users/me/info', async (req, res) => {
+    app.get('/users/me/getSession', async (req, res) => {
         const sessionId = req.cookies?.sessionId;
         const session = sessionId ? await db.getSession(sessionId) : null;
 
@@ -8,11 +8,6 @@ export default function ({ app, db }) {
             return;
         }
 
-        res.status(200).json({
-            id: session.id,
-            username: session.username,
-            country: session.country,
-            role: session.role
-        });
+        res.status(200).json(db.safeUserObject(session, session));
     });
 }

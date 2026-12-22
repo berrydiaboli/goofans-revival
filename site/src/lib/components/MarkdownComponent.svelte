@@ -62,6 +62,7 @@
         padding: 15px 10px;
         margin-bottom: 5px;
         word-break: break-all;
+        width: stretch;
     }
 
     .editButtons {

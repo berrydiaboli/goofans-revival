@@ -12,6 +12,8 @@ import * as Minio from "minio";
  * @property {number} creationDate
  * @property {string} bio
  * @property {string?} country
+ * @property {number?} bannedUntil
+ * @property {string?} bannedReason
  */
 
 /**
@@ -104,7 +106,7 @@ export default class Database {
      */
     async getUserById(id) {
         const row = (await this.pool.query(`
-            SELECT id, username, role, creation_date, bio, country
+            SELECT id, username, role, creation_date, bio, country, banned_until, banned_reason
             FROM users
             WHERE id = $1
         `, [id])).rows[0];
@@ -115,8 +117,47 @@ export default class Database {
             role: row.role,
             creationDate: Number(row.creation_date),
             bio: row.bio,
-            country: row.country ?? null
+            country: row.country,
+            bannedUntil: row.banned_until ? Number(row.bannedUntil) : null,
+            bannedReason: row.banned_reason
         } : null;
+    }
+
+    /**
+     * @param {UserObject | SessionUserObject} object
+     * @param {UserObject?} myself
+     */
+    safeUserObject(object, myself) {
+        const output = {
+            id: object.id,
+            username: object.username,
+            role: object.role,
+            creationDate: object.creationDate,
+            bio: object.bio,
+            country: object.country,
+            banned: this.objectIsBanned(object)
+        };
+
+        if (output.banned) {
+            if (myself && (object.id === myself.id || myself.role !== '')) {
+                output.bannedReason = object.bannedReason;
+                output.bannedUntil = object.bannedUntil;
+            }
+        }
+
+        if (object.sessionId) {
+            output.sessionId = object.sessionId;
+            output.expiresAt = object.expiresAt;
+        }
+
+        return output;
+    }
+
+    /**
+     * @param {UserObject} object
+     */
+    objectIsBanned(object) {
+        return object.bannedUntil === 0 || object.bannedUntil > Date.now();
     }
     
     /**

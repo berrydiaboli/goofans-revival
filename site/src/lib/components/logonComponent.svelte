@@ -4,7 +4,7 @@
     import { onMount } from "svelte";
 
     /** @type {import('@goofans/api').default?} */
-    let instance = null;
+    let instance = $state(null);
     let username = $state("");
     let password = $state("");
     let passwordConfirm = $state("");

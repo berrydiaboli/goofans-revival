@@ -48,7 +48,7 @@ example body:
 example responses:
 ```js
 // 201
-{ /* SessionUserObject */ }
+{ /* Database.safeUserObject(SessionUserObject) */ }
 // also sets sessionId cookie
 
 // 400/401
@@ -69,16 +69,15 @@ a valid user id that is not currently assigned to a user will return the default
 ## `GET /users/getUser?userId={ID}`
 returns a UserObject from the given id
 
-## `GET /users/me/info`
-returns info of the current user
+```js
+{ /* Database.safeUserObject(UserObject) */ }
+```
+
+## `GET /users/me/getSession`
+returns session of the current user
 
 ```js
-{
-    "id": "0",
-    "username": "username",
-    "country": "XX", // possibly null,
-    "role": "" // either "", "moderator" or "admin"
-}
+{ /* Database.safeUserObject(SessionUserObject) */ }
 ```
 
 ## `POST /users/me/setAvatar`

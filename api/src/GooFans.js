@@ -1,5 +1,4 @@
 import User from "./User.js";
-import { request } from "./utils.js";
 import FormData from 'form-data';
 
 export default class GooFans {
@@ -9,6 +8,8 @@ export default class GooFans {
     constructor(url) {
         this.url = url;
         this.sessionId = null;
+        /** @type {User?} */
+        this.myself = null;
     }
 
     /**
@@ -19,8 +20,40 @@ export default class GooFans {
         const instance = new GooFans(url);
         if (!(await instance.status()).ok) throw "Server is unavailable";
 
-        instance.sessionId = sessionId;
+        if (sessionId) {
+            try {
+                instance.myself = new User(await instance.getSession(), instance);
+                instance.sessionId = sessionId;
+            } catch (e) {}
+        }
         return instance;
+    }
+
+    async _request(path, options = {}) {
+        const headers = options.headers ?? {};
+
+        if (options.body && !(options.body instanceof FormData)) {
+            options.body = JSON.stringify(options.body);
+            headers['Content-Type'] = 'application/json';
+        }
+
+        if (this.sessionId) {
+            headers['Cookie'] = `sessionId=${this.sessionId}`;
+        }
+
+        const res = await fetch(this.url + path, {
+            credentials: 'include',
+            ...options,
+            headers,
+        });
+
+        let data = await res.text();
+        if (data !== "") data = JSON.parse(data);
+        if (!res.ok) {
+            throw new Error(data?.error ?? `Request failed (${res.status})`);
+        }
+
+        return data;
     }
 
     /**
@@ -28,7 +61,7 @@ export default class GooFans {
      */
     async status() {
         try {
-            return await request(`${this.url}/`, {credentials: "include"});
+            return await this._request(`/`);
         } catch (e) {
             console.error(e);
             return {ok: false, uptime: 0};
@@ -40,7 +73,7 @@ export default class GooFans {
      * @param {string} password
      */
     async createAccount(username, password) {
-        return await request(`${this.url}/auth/createAccount`, {
+        return await this._request(`/auth/createAccount`, {
             method: 'POST',
             body: { username, password },
         });
@@ -51,21 +84,22 @@ export default class GooFans {
      * @param {string} password
      */
     async login(username, password) {
-        const data = await request(`${this.url}/auth/login`, {
+        const data = await this._request(`/auth/login`, {
             method: 'POST',
             body: { username, password },
         });
         this.sessionId = data?.sessionId ?? null;
+        this.myself = new User(data, this);
         return data;
     }
 
     async logout() {
-        await request(`${this.url}/auth/logout`, { method: 'POST' });
+        await this._request(`/auth/logout`, { method: 'POST' });
         this.sessionId = null;
     }
 
-    async getMyInfo() {
-        return await request(`${this.url}/users/me/info`);
+    async getSession() {
+        return await this._request(`/users/me/getSession`);
     }
 
     /**
@@ -75,7 +109,7 @@ export default class GooFans {
         const formData = new FormData();
         formData.append('avatar', file);
 
-        await request(`${this.url}/users/me/setAvatar`, {
+        await this._request(`/users/me/setAvatar`, {
             method: 'POST',
             body: formData
         });
@@ -85,7 +119,7 @@ export default class GooFans {
      * @param {string} country 
      */
     async setCountry(country) {
-        await request(`${this.url}/users/me/setCountry`, {
+        await this._request(`/users/me/setCountry`, {
             method: 'POST',
             body: { country }
         });
@@ -95,7 +129,7 @@ export default class GooFans {
      * @param {string} bio 
      */
     async setBio(bio) {
-        await request(`${this.url}/users/me/setBio`, {
+        await this._request(`/users/me/setBio`, {
             method: 'POST',
             body: { bio }
         });
@@ -107,7 +141,7 @@ export default class GooFans {
      */
     async getUser(id) {
         try {
-            const res = await request(`${this.url}/users/getUser?userId=${id}`);
+            const res = await this._request(`/users/getUser?userId=${id}`);
             return new User(res);
         } catch (e) {}
     }

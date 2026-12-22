@@ -14,8 +14,7 @@
 	let { data, children } = $props();
 
 	/** @type {import('@goofans/api').default?} */
-    let instance = null;
-	let userinfo = $state(null);
+    let instance = $state(null);
 
 	if (themes.has(data.theme)) theme.setTheme(data.theme, true);
 
@@ -24,7 +23,6 @@
             instance = await GooFansInstance();
 			window.goofans = instance;
 			if (!instance.sessionId) cookieStore.delete('sessionId');
-			else userinfo = await instance.getMyInfo();
         } catch (e) {}
     });
 
@@ -99,13 +97,14 @@
 				</li>
 			</ul>
 			<ul class="account" style:background-color={theme.object.accountBackground}>
-				{#if userinfo}
+				{#if instance?.myself}
 					<li>
-						<CollapsedButtonComponent title={userinfo.username} href="/user/{userinfo.id}" type="account" float="left">
-							<ButtonComponent type="collapsed" href="/user/{userinfo.id}">Profile</ButtonComponent>
+						<CollapsedButtonComponent title={instance.myself.username} href="/user/{instance.myself.id}" type="account" float="left">
+							<ButtonComponent type="collapsed" href="/user/{instance.myself.id}">Profile</ButtonComponent>
+							<ButtonComponent type="collapsed">Inbox</ButtonComponent>
 							<ButtonComponent type="collapsed">My Addins</ButtonComponent>
 							<ButtonComponent type="collapsed" href="/settings">Settings</ButtonComponent>
-							{#if userinfo.role !== ''}
+							{#if instance.myself.role !== ''}
 								<ButtonComponent type="account" href="/panel">Panel</ButtonComponent>
 							{/if}
 							<ButtonComponent type="critical" onclick={logOut}>Log Out</ButtonComponent>

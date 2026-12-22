@@ -28,6 +28,10 @@ export default class User {
         };
     }
 
+    isMyself() {
+        
+    }
+
     getAvatarURL() {
         return `${this._goofans.url}/users/getAvatar?userId=${this.id}`;
     }
