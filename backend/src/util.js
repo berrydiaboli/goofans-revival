@@ -1,5 +1,12 @@
+/**
+ * @param {import('./Database.js').default} db 
+ * @param {Object} options
+ * @param {boolean?} options.allowBanned
+ * @param {boolean?} options.moderatorOnly
+ * @param {boolean?} options.adminOnly
+ */
 export function requireSession(db, options = {}) {
-    const { moderatorOnly = false, adminOnly = false } = options;
+    const { allowBanned = false, moderatorOnly = false, adminOnly = false } = options;
 
     return async (req, res, next) => {
         const sessionId = req.cookies?.sessionId;
@@ -10,8 +17,9 @@ export function requireSession(db, options = {}) {
         }
 
         if (
-            (options.moderatorOnly && session.role === '') ||
-            (options.adminOnly && session.role !== 'admin')
+            (!allowBanned && db.objectIsBanned(session)) ||
+            (moderatorOnly && session.role === '') ||
+            (adminOnly && session.role !== 'admin')
         ) {
             return res.status(403).json({ error: 'Forbidden' });
         }

@@ -33,7 +33,7 @@ export default class GooFans {
     /**
      * @param {string} path
      * @param {Object} options
-     * @returns {*}
+     * @returns {Promsie<any>}
      */
     async _request(path, options = {}) {
         const headers = options.headers ?? {};
@@ -63,7 +63,7 @@ export default class GooFans {
     }
 
     /**
-     * @returns {{ok: boolean, uptime: number}}
+     * @returns {Promise<{ok: boolean, uptime: number}>}
      */
     async status() {
         try {
@@ -143,7 +143,7 @@ export default class GooFans {
 
     /**
      * @param {string} id 
-     * @returns {User?}
+     * @returns {Promise<User?>}
      */
     async getUser(id) {
         try {

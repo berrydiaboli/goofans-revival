@@ -66,7 +66,7 @@ export default class Database {
 
     /**
      * @param {string} object 
-     * @returns {Buffer}
+     * @returns {Promise<Buffer>}
      */
     async #readFromBucket(object) {
         const stream = await this.minio.getObject(bucket, object);
@@ -102,7 +102,7 @@ export default class Database {
 
     /**
      * @param {string} id
-     * @returns {UserObject | null}
+     * @returns {Promise<UserObject?>}
      */
     async getUserById(id) {
         const row = (await this.pool.query(`
@@ -116,7 +116,7 @@ export default class Database {
 
     /**
      * @param {string[]} ids
-     * @returns {Map<string, UserObject>}
+     * @returns {Promise<Map<string, UserObject>>}
      */
     async getUsersByIds(ids) {
         const rows = (await this.pool.query(`
@@ -183,7 +183,7 @@ export default class Database {
     /**
      * @param {string} username
      * @param {string} password
-     * @returns {SessionUserObject | null}
+     * @returns {Promise<SessionUserObject>}
      */
     async login(username, password) {
         const row = (await this.pool.query(`
@@ -201,7 +201,7 @@ export default class Database {
 
     /**
      * @param {string} userId
-     * @returns {SessionUserObject?}
+     * @returns {Promise<SessionUserObject?>}
      */
     async createSession(userId) {
         const user = await this.getUserById(userId);
@@ -224,7 +224,7 @@ export default class Database {
     
     /**
      * @param {string} sessionId
-     * @returns {SessionUserObject | null}
+     * @returns {Promise<SessionUserObject>}
      */
     async getSession(sessionId) {
         if (!sessionId) return null;
@@ -255,7 +255,7 @@ export default class Database {
     
     /**
      * @param {string} sessionId
-     * @returns {boolean}
+     * @returns {Promise<boolean>}
      */
     async deleteSession(sessionId) {
         const res = await this.pool.query('DELETE FROM sessions WHERE id = $1', [sessionId]);
@@ -275,7 +275,7 @@ export default class Database {
     
     /**
      * @param {string} userId
-     * @returns {{avatar: Buffer, contentType: string}}
+     * @returns {Promise<{avatar: Buffer, contentType: string}>}
      */
     async getAvatar(userId) {
         const key = `avatars/${userId}`;
@@ -341,6 +341,11 @@ export default class Database {
         ]);
     }
 
+    /**
+     * @param {number} page 
+     * @param {number} pageSize 
+     * @returns {Promise<UserReportObject[]>}
+     */
     async getUserReports(page = 0, pageSize = 20) {
         const rows = (await this.pool.query(`
             SELECT
@@ -367,7 +372,7 @@ export default class Database {
 
     /**
      * @param {string} reportId
-     * @returns {boolean}
+     * @returns {Promise<boolean>}
      */
     async deleteUserReport(reportId) {
         const res = await this.pool.query(`DELETE FROM user_reports WHERE id = $1`, [reportId]);

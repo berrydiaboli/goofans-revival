@@ -37,7 +37,7 @@
 
 {#if instance?.myself && instance.myself.role !== ''}
     <div class="tabs">
-        <ButtonComponent onclick={() => { tab = 'users'; refreshReports(); }}>Users</ButtonComponent>
+        <ButtonComponent onclick={() => { tab = 'users'; refreshUserReports(); }}>Users</ButtonComponent>
     </div>
     <div class="container">
         {#if tab === 'users'}
