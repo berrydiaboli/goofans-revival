@@ -12,7 +12,6 @@ export default function ({ app, db }) {
         legacyHeaders: false,
         message: { error: 'Too many requests' }
     }), async (req, res) => {
-        console.log(req.body);
         if (
             !req.body ||
             !req.body.username || typeof req.body.username !== 'string' || req.body.username.length < 3 || req.body.username.length > 20 || !usernameRegex.test(req.body.username) ||
