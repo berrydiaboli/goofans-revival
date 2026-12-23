@@ -7,8 +7,8 @@
 	import { theme, themes } from "#lib/modules/themes.svelte.js";
     import ButtonComponent from '#lib/components/ButtonComponent.svelte';
     import CollapsedButtonComponent from '#lib/components/CollapsedButtonComponent.svelte';
-    import WaterComponent from '#lib/components/WaterComponent.svelte';
-	import LogonComponent from '#lib/components/LogonComponent.svelte';
+    import WaterComponent from '#lib/components/layout/WaterComponent.svelte';
+	import LogonComponent from '#lib/components/layout/LogonComponent.svelte';
     import logonState from '#lib/modules/logon-state.svelte.js';
 
 	let { data, children } = $props();

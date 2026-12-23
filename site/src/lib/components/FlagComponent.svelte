@@ -5,13 +5,13 @@
     let { country, onclick } = $props();
 </script>
 
-{#if countries.has(String(country).toUpperCase())}
-    <div class="root">
-        <!-- svelte-ignore a11y_click_events_have_key_events -->
-        <!-- svelte-ignore a11y_no_static_element_interactions -->
-        <div class="famfamfam-flags {country.toLowerCase()}" style:background-image="url({atlas})" class:clickable={onclick !== undefined} onclick={onclick}></div>
-    </div>
-{/if}
+<!-- svelte-ignore a11y_click_events_have_key_events -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div class="root" class:clickable={onclick !== undefined} onclick={onclick}>
+    {#if countries.has(String(country).toUpperCase())}
+        <div class="famfamfam-flags {country.toLowerCase()}" style:background-image="url({atlas})"></div>
+    {/if}
+</div>
 
 <style>
     .root {
@@ -21,6 +21,10 @@
         vertical-align: baseline;
         align-items: center;
         justify-content: center;
+
+        &.clickable {
+            cursor: pointer;
+        }
     }
 
     .famfamfam-flags {
@@ -29,10 +33,6 @@
         background-size: 224px 210px;
         transform: scale(calc(0.5em / 12px));
         position: absolute;
-
-        &.clickable {
-            cursor: pointer;
-        }
     }
 
     /* https://github.com/rangoo94/famfamfam-flags/blob/e834feffd30fe17d5e9a56e7dbf862897b194fbc/dist/sprite/famfamfam-flags.min.css */

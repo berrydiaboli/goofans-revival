@@ -6,11 +6,21 @@
         children,
         onclick = () => {},
         href,
+        newtab = false,
         type = "default"
     } = $props();
+
+    function onClickWrapper() {
+        if (href) {
+            if (newtab) window.open(href, '_blank', 'noopener,noreferrer');
+            else goto(href);
+        } else {
+            onclick();
+        }
+    }
 </script>
 
-<button style:background={theme.object[type + 'ButtonColor']} onclick={href ? goto.bind(this, href) : onclick}>
+<button style:background={theme.object[type + 'ButtonColor']} onclick={onClickWrapper}>
     {@render children()}
 </button>
 

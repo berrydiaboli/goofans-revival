@@ -44,7 +44,7 @@
     }
 
     div {
-        min-width: fit-content;
+        width: stretch;
     }
     p {
         margin: 5px;

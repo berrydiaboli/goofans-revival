@@ -7,9 +7,9 @@ export default class UserReport {
 
         /** @type {string} */
         this.id = data.id;
-        /** @type {string} */
+        /** @type {User} */
         this.reporter = new User(data.reporter, goofans);
-        /** @type {string} */
+        /** @type {User} */
         this.reported = new User(data.reported, goofans);
         /** @type {string} */
         this.reason = data.reason;

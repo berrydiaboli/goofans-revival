@@ -4,5 +4,6 @@ export default GooFans;
 import User from './User.js';
 import UserReport from './UserReport.js';
 export {
-    User
+    User,
+    UserReport
 }
