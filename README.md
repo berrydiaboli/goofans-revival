@@ -39,6 +39,6 @@ Flag icons are taken from https://github.com/rangoo94/famfamfam-flags
 
 Favicon by [Xowerr](https://github.com/xowy64)
 
-Themes (Tomorrow Corperation & World of Goo Chapters 2) by percii.val
+Themes (Tomorrow Corporation & World of Goo Chapters 2) by percii.val
 
 Logon with the Sign Painter by RavonX
