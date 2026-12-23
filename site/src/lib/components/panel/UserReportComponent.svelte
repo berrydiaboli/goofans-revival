@@ -3,7 +3,7 @@
     import ButtonComponent from "../ButtonComponent.svelte";
 
     /** @type {{report: UserReport}} */
-    let { report, onclose = () => {} } = $props();
+    let { report, onselect = () => {}, onclose = () => {} } = $props();
     let collapsed = $state(true);
 </script>
 
@@ -18,6 +18,7 @@
     <span>{report.reason}</span>
     <div class="buttons">
         <ButtonComponent type="account" href="/user/{report.reported.id}" newtab="true">Go to profile</ButtonComponent>
+        <ButtonComponent onclick={onselect}>Select</ButtonComponent>
         <ButtonComponent type="critical" onclick={onclose}>Close</ButtonComponent>
     </div>
     {/if}

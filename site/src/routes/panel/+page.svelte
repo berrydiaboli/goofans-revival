@@ -34,6 +34,9 @@
         await refreshUserReports();
     }
 
+    /** @type {User?} */
+    let selectedUser = $state(null);
+
     async function setSetting(key, value) {
         await instance.setSetting(key, value);
     }
@@ -48,13 +51,26 @@
         {#if tab === 'users'}
             <div class="sidebar">
                 {#each userReports as report}
-                    <UserReportComponent report={report} onclose={() => closeUserReport(report)} />
+                    <UserReportComponent
+                        report={report}
+                        onselect={() => { selectedUser = report.reported; }}
+                        onclose={() => closeUserReport(report)}
+                    />
                 {:else}
                     <div style="width: 100%; text-align: center;">no user reports!</div>
                 {/each}
             </div>
             <div class="content">
-
+                {let userId = $state(1)}
+                <div>
+                    ID: <input type="number" value={userId}>
+                    <ButtonComponent onclick={async () => { selectedUser = await instance.getUser(userId); }}>Select</ButtonComponent>
+                </div>
+                {#if selectedUser}
+                    <div>
+                        Username: {selectedUser.username}
+                    </div>
+                {/if}
             </div>
         {:else if tab === 'admin'}
             <div class="content">

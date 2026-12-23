@@ -404,6 +404,20 @@ export default class Database {
     }
 
     /**
+     * @param {UserReportObject} object 
+     * @param {UserObject?} myself
+     */
+    safeReportObject(object, myself) {
+        return {
+            id: object.id,
+            reporter: this.safeUserObject(object.reporter, myself),
+            reported: this.safeUserObject(object.reported, myself),
+            reason: object.reason,
+            creationDate: object.creationDate
+        }
+    }
+
+    /**
      * @param {string} key 
      * @returns {any}
      */

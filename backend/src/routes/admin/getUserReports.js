@@ -13,6 +13,6 @@ export default function ({ app, db }) {
 
         const reports = await db.getUserReports(page);
 
-        return res.status(200).json(reports);
+        return res.status(200).json(reports.map(report => db.safeReportObject(report, req.user)));
     });
 }
