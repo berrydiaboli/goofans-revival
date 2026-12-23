@@ -1,4 +1,5 @@
 import { rateLimit } from 'express-rate-limit';
+import { requireAltcha } from '../../util.js';
 
 const usernameRegex = /^([A-Za-z0-9]-?)+[A-Za-z0-9]$/;
 const specialChars = /[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/;
@@ -11,7 +12,7 @@ export default function ({ app, db }) {
         standardHeaders: 'draft-8',
         legacyHeaders: false,
         message: { error: 'Too many requests' }
-    }), async (req, res) => {
+    }), requireAltcha(db), async (req, res) => {
         if (
             !req.body ||
             !req.body.username || typeof req.body.username !== 'string' || req.body.username.length < 3 || req.body.username.length > 20 || !usernameRegex.test(req.body.username) ||

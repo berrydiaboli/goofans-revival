@@ -1,5 +1,7 @@
+import { requireAltcha } from "../../util.js";
+
 export default function ({ app, db }) {
-    app.post('/auth/login', async (req, res) => {
+    app.post('/auth/login', requireAltcha(db), async (req, res) => {
         if (
             !req.body ||
             !req.body.username || typeof req.body.username !== 'string' ||

@@ -2,6 +2,7 @@
     import GooFansInstance from "#lib/modules/goofans-instance.js";
     import logonState from "#lib/modules/logon-state.svelte.js";
     import { onMount } from "svelte";
+    import AltchaComponent from "../AltchaComponent.svelte";
 
     /** @type {import('@goofans/api').default?} */
     let instance = $state(null);
@@ -9,6 +10,8 @@
     let password = $state("");
     let passwordConfirm = $state("");
     let error = $state("");
+    /** @type {AltchaComponent?} */
+    let altchaRef = $state(null);
 
     onMount(async () => {
         try {
@@ -26,6 +29,7 @@
             await instance.createAccount(username, password);
             await instance.login(username, password);
             window.location.reload();
+            altchaRef.reset();
         } catch (e) {
             if (e instanceof Error) error = e.message;
         }
@@ -40,6 +44,7 @@
             window.location.reload();
         } catch (e) {
             if (e instanceof Error) error = e.message;
+            altchaRef.reset();
         }
     }
 </script>
@@ -55,6 +60,7 @@
                         <label>Username <input type="text" bind:value={username} minlength="3" maxlength="20"/></label>
                         <label>Password <input type="password" bind:value={password} minlength="8" maxlength="64"/></label>
                         <label>Repeat Password <input type="password" bind:value={passwordConfirm} minlength="8" maxlength="64"/></label>
+                        <AltchaComponent bind:this={altchaRef} />
                         <button onclick={signup}><p>Sign Up</p></button>
                         <button onclick={() => logonState.active = null}><p>Close</p></button>
                     </div>
@@ -63,6 +69,7 @@
                     <div class="input">
                         <label>Username <input type="text" bind:value={username} minlength="3" maxlength="20"/></label>
                         <label>Password <input type="password" bind:value={password} minlength="8" maxlength="64"/></label>
+                        <AltchaComponent bind:this={altchaRef} />
                         <button onclick={login}><p>Log In</p></button>
                         <button onclick={() => logonState.active = null}><p>Close</p></button>
                     </div>

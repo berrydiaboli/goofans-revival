@@ -28,3 +28,20 @@ export function requireSession(db, options = {}) {
         next();
     }
 }
+
+/**
+ * wrapping only needed because i want nice error messages
+ * @param {import('./Database.js').default} db 
+ */
+export function requireAltcha(db) {
+    const mw = db.altcha.middleware();
+
+    return (req, res, next) => {
+        Promise.resolve()
+            .then(() => new Promise((resolve, reject) => {
+                mw(req, res, (err) => (err ? reject(err) : resolve()));
+            }))
+            .then(() => next())
+            .catch((err) => res.status(400).json({ error: 'Captcha failed' }));
+    };
+}

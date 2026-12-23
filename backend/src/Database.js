@@ -3,6 +3,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import pg from 'pg';
 import * as Minio from "minio";
+import { create, deriveHmacKeySecret, randomInt, CappedMap } from 'altcha-lib/frameworks/express';
+import { deriveKey } from 'altcha-lib/algorithms/pbkdf2';
 
 /**
  * @typedef {Object} UserObject
@@ -54,7 +56,7 @@ export default class Database {
     constructor() {
         this.pool = new pg.Pool({connectionString: process.env.DATABASE_URL});
 
-        const minioURL = new URL(process.env.MINIO_ENDPOINT)
+        const minioURL = new URL(process.env.MINIO_ENDPOINT);
         this.minio = new Minio.Client({
             endPoint: minioURL.hostname,
             port: minioURL.port ? Number(minioURL.port) : (minioURL.protocol === 'https:' ? 443 : 80),
@@ -62,6 +64,28 @@ export default class Database {
             accessKey: process.env.MINIO_ACCESS_KEY_ID,
             secretKey: process.env.MINIO_SECRET_ACCESS_KEY
         });
+
+        this.altcha = null; //inited by init
+    }
+
+    static async init() {
+        const db = new Database();
+
+        db.altcha = create({
+            hmacSignatureSecret: process.env.ALTCHA_HMAC_KEY,
+            hmacKeySignatureSecret: await deriveHmacKeySecret(process.env.ALTCHA_HMAC_KEY),
+            deriveKey,
+            createChallengeParameters: () => ({
+                algorithm: 'PBKDF2/SHA-256',
+                cost: 1000,
+                counter: randomInt(1000, 3000),
+                expiresAt: new Date(Date.now() + 10 * 60 * 1000),
+            }),
+            setCookie: { name: 'altcha', path: '/' },
+            store: new CappedMap({ maxSize: 1000 }),
+        });
+
+        return db;
     }
 
     /**

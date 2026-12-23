@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@goofans/shared": "workspace:*",
+    "altcha-lib": "^2.10.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",

@@ -5,7 +5,7 @@ import cors from 'cors';
 import Database from './Database.js';
 import routes from './routes/index.js';
 
-const db = new Database();
+const db = await Database.init();
 const app = express();
 
 app.use(cors({
