@@ -31,6 +31,17 @@ returns 404 if report does not exist
 ## `GET /admin/getUserReports`
 returns an array of UserReportObjects
 
+## `POST /admin/setSetting`
+sets the site_setting whatever
+
+example body:
+```js
+{
+    "key": "allow_create_accounts",
+    "value": false
+}
+```
+
 ## `POST /auth/createAccount/`
 creates an account
 

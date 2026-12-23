@@ -33,11 +33,16 @@
         await report.close();
         await refreshUserReports();
     }
+
+    async function setSetting(key, value) {
+        await instance.setSetting(key, value);
+    }
 </script>
 
 {#if instance?.myself && instance.myself.role !== ''}
     <div class="tabs">
         <ButtonComponent onclick={() => { tab = 'users'; refreshUserReports(); }}>Users</ButtonComponent>
+        <ButtonComponent onclick={() => { tab = 'admin'; refreshUserReports(); }}>Admin</ButtonComponent>
     </div>
     <div class="container">
         {#if tab === 'users'}
@@ -50,6 +55,11 @@
             </div>
             <div class="content">
 
+            </div>
+        {:else if tab === 'admin'}
+            <div class="content">
+                <ButtonComponent onclick={setSetting.bind(this, 'allow_create_accounts', true)}>Enable account creation</ButtonComponent>
+                <ButtonComponent type="critical" onclick={setSetting.bind(this, 'allow_create_accounts', false)}>Disable account creation</ButtonComponent>
             </div>
         {/if}
     </div>
@@ -73,9 +83,15 @@
         border-right: rgba(0, 0, 0, 0.5) solid 3px;
         border-top-right-radius: 8px;
         width: 240px;
+        padding: 4px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
     }
 
     .content {
         padding: 16px;
+        flex: 1;
     }
 </style>

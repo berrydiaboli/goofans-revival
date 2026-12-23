@@ -379,6 +379,28 @@ export default class Database {
         return (res.rowCount ?? 0) > 0;
     }
 
+    /**
+     * @param {string} key 
+     * @returns {any}
+     */
+    async getSetting(key) {
+        const row = (await this.pool.query(`SELECT value FROM site_settings WHERE key = $1`, [key])).rows[0];
+        if (!row) return;
+        return row.value;
+    }
+
+    /**
+     * @param {string} key
+     * @param {any} value 
+     */
+    async setSetting(key, value) {
+        await this.pool.query(`
+            UPDATE site_settings
+            SET value = $2::jsonb
+            WHERE key = $1
+        `, [key, value]);
+    }
+
     async close() {
         await this.pool.end();
     }

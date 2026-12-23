@@ -25,7 +25,6 @@
 
 <style>
     .container {
-        margin: 4px;
         padding: 4px;
         background-color: #d1c8b3;
         border-radius: 3px;

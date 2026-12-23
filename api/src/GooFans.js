@@ -159,4 +159,16 @@ export default class GooFans {
     async getUserReports(page = 0) {
         return (await this._request(`/admin/getUserReports?page=${page}`)).map(data => new UserReport(data, this));
     }
+
+    /**
+     * admin only
+     * @param {string} key 
+     * @param {any} value 
+     */
+    async setSetting(key, value) {
+        await this._request(`/admin/setSetting`, {
+            method: 'POST',
+            body: { key, value }
+        });
+    }
 }
