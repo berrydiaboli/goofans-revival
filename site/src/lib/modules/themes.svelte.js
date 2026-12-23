@@ -49,7 +49,7 @@ export const themes = new Map([
 ]);
 
 export const theme = new class Theme {
-    id = $state('tomorrowCorp')
+    id = $state('classic')
     object = $derived(themes.get(this.id))
 
     setTheme(id, dontStore = false) {

@@ -16,12 +16,20 @@ returns an object, use to check server is working and such
 }
 ```
 
-## `GET /admin/getUserReports`
-returns a UserObject from the given id
+## `POST /admin/closeUserReport`
+closes a user report
 
+example body:
 ```js
-{ /* Database.safeUserObject(UserObject) */ }
+{
+    "reportId": "0"
+}
 ```
+
+returns 404 if report does not exist
+
+## `GET /admin/getUserReports`
+returns an array of UserReportObjects
 
 ## `POST /auth/createAccount/`
 creates an account

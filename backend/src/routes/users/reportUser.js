@@ -37,6 +37,6 @@ export default function ({ app, db }) {
             throw e;
         }
 
-        res.status(204);
+        res.status(204).end();
     });
 }

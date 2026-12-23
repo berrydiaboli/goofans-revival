@@ -42,6 +42,6 @@ export default class User {
                 userId: this.id,
                 reason
             }
-        })
+        });
     }
 }

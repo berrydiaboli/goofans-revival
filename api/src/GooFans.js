@@ -1,4 +1,5 @@
 import User from "./User.js";
+import UserReport from "./UserReport.js";
 import FormData from 'form-data';
 
 export default class GooFans {
@@ -29,6 +30,11 @@ export default class GooFans {
         return instance;
     }
 
+    /**
+     * @param {string} path
+     * @param {Object} options
+     * @returns {*}
+     */
     async _request(path, options = {}) {
         const headers = options.headers ?? {};
 
@@ -151,6 +157,6 @@ export default class GooFans {
      * @param {number} page
      */
     async getUserReports(page = 0) {
-        return await this._request(`/admin/getUserReports?page=${page}`);
+        return (await this._request(`/admin/getUserReports?page=${page}`)).map(data => new UserReport(data, this));
     }
 }

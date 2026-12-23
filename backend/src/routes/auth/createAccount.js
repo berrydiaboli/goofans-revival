@@ -31,6 +31,6 @@ export default function ({ app, db }) {
             throw e;
         }
 
-        res.status(204).json();
+        res.status(204).end();
     });
 }

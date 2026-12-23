@@ -30,8 +30,8 @@ import * as Minio from "minio";
 /**
  * @typedef {Object} UserReportObject
  * @property {string} id
- * @property {string} reporterId
- * @property {string} reportedId
+ * @property {UserObject} reporter
+ * @property {UserObject} reported
  * @property {string} reason
  * @property {string} creationDate
  */
@@ -111,16 +111,36 @@ export default class Database {
             WHERE id = $1
         `, [id])).rows[0];
 
-        return row ? {
+        return row ? this.#mapUserRow(row) : null;
+    }
+
+    /**
+     * @param {string[]} ids
+     * @returns {Map<string, UserObject>}
+     */
+    async getUsersByIds(ids) {
+        const rows = (await this.pool.query(`
+            SELECT id, username, role, creation_date, bio, country, banned_until, banned_reason
+            FROM users
+            WHERE id = ANY($1)
+        `, [ids])).rows;
+
+        const map = new Map();
+        rows.forEach(v => map.set(v.id, this.#mapUserRow(v)));
+        return map;
+    }
+
+    #mapUserRow(row) {
+        return {
             id: row.id,
             username: row.username,
             role: row.role,
             creationDate: Number(row.creation_date),
             bio: row.bio,
             country: row.country,
-            bannedUntil: row.banned_until ? Number(row.bannedUntil) : null,
+            bannedUntil: row.banned_until ? Number(row.banned_until) : null,
             bannedReason: row.banned_reason
-        } : null;
+        }
     }
 
     /**
@@ -334,13 +354,24 @@ export default class Database {
             LIMIT $1 OFFSET $2
         `, [pageSize, page * pageSize])).rows;
 
+        const users = await this.getUsersByIds(rows.flatMap(row => [row.reporter_id, row.reported_id]));
+
         return rows.map(row => ({
             id: row.id,
-            reporterId: row.reporter_id,
-            reportedId: row.reported_id,
+            reporter: users.get(row.reporter_id),
+            reported: users.get(row.reported_id),
             reason: row.reason,
             creationDate: Number(row.creation_date)
         }));
+    }
+
+    /**
+     * @param {string} reportId
+     * @returns {boolean}
+     */
+    async deleteUserReport(reportId) {
+        const res = await this.pool.query(`DELETE FROM user_reports WHERE id = $1`, [reportId]);
+        return (res.rowCount ?? 0) > 0;
     }
 
     async close() {
