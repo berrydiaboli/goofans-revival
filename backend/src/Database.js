@@ -77,8 +77,8 @@ export default class Database {
             deriveKey,
             createChallengeParameters: () => ({
                 algorithm: 'PBKDF2/SHA-256',
-                cost: 1000,
-                counter: randomInt(1000, 3000),
+                cost: 2000,
+                counter: randomInt(2000, 5000),
                 expiresAt: new Date(Date.now() + 10 * 60 * 1000),
             }),
             setCookie: { name: 'altcha', path: '/' },

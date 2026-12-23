@@ -18,6 +18,7 @@
     bind:this={altcha}
     challenge="{BACKEND_URL}/auth/altcha"
     style="--altcha-max-width:100%"
+    class="root"
     onstatechange={(ev) => {
         const { payload, state } = ev.detail ?? {};
         if (state === "verified") {
@@ -29,3 +30,14 @@
         }
     }}
 ></altcha-widget>
+
+<style>
+    .root {
+        --altcha-max-width: 100%;
+        --altcha-color-base: #0000;
+        --altcha-border-color: #0000;
+        --altcha-color-base-content: #000;
+        font-size: 2em;
+        font-weight: 800;
+    }
+</style>
