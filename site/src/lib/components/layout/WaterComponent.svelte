@@ -5,10 +5,33 @@
     const pointAmount = 51;
     const points = Array(pointAmount).fill().map(_ => ({y: 0, vel: 0}));
 
-    function makePath() {
-        return `M -50 0 ${points.map((v, i) => `L ${i * (500 / (pointAmount - 1))} ${v.y}`).join(' ')} L 550 0 L 550 150 L 0 150 Z`;
+    function getY(point, i) {
+        return point.y + Math.sin(i - Date.now() / 1000 * 6) * 2;
     }
-    let path = $state(makePath())
+    function makePath() {
+        let path = `M ${-500 / (pointAmount - 1)} ${getY(points[0], -1)} `;
+        for (let i in points) {
+            let point = points[i];
+            let prevPoint = points[Number(i) - 1] ?? point;
+            let prevPoint2 = points[Number(i) - 2] ?? prevPoint;
+            let nextPoint = points[Number(i) + 1] ?? point;
+
+            let py = getY(point, i);
+            let ppy = getY(prevPoint, Number(i) - 1);
+            let pp2y = getY(prevPoint2, Number(i) - 2);
+            let npy = getY(nextPoint, Number(i) + 1);
+            
+            let distance = 500 / (pointAmount - 1);
+            let curve1 = ((py - pp2y) / 2) * 0.5;
+            let curve2 = py - ppy - ((npy - ppy) / 2) * 0.5;
+            
+            path += `c ${distance / 2} ${curve1} ${distance / 2} ${curve2} ${distance} ${py - ppy} `;
+        }
+        path += 'L 550 0 L 550 150 L 0 150 Z';
+
+        return path;
+    }
+    let path = $state(makePath());
 
     const stiffness = 75;
     const damping = 0.96;
