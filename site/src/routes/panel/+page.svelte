@@ -117,10 +117,15 @@
 
 <style>
     .wrapper {
+        margin: 0;
+        padding: 8px;
         background-color: #b2a075;
-        background-image: conic-gradient(from 60deg at 56.25% calc(425% / 6), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 60deg at 56.25% calc(425% / 6), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 180deg at 43.75% calc(425% / 6), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 180deg at 43.75% calc(425% / 6), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from -60deg at 50% calc(175% / 12), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from -60deg at 50% calc(175% / 12), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg);
-        background-position: 0 0, 19px 33px, 0 0, 19px 33px, 19px 0, 0 33px;
-        background-size: 38px 66px;
+        /* background-image: conic-gradient(from 60deg at 56.25% calc(425% / 6), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 60deg at 56.25% calc(425% / 6), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 180deg at 43.75% calc(425% / 6), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 180deg at 43.75% calc(425% / 6), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from -60deg at 50% calc(175% / 12), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from -60deg at 50% calc(175% / 12), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg); */
+        background-image: url(/src/lib/assets/img/tileIvy.png);
+        background-size: 20%;
+        background-blend-mode:soft-light;
+        /* background-position: 0 0, 19px 33px, 0 0, 19px 33px, 19px 0, 0 33px; */
+        /* background-size: 38px 66px; */
     }
     .tabs {
         padding: 12px;
@@ -128,7 +133,7 @@
         display: flex;
         gap: 8px;
         border-radius: 8px;
-        background-color: #efe7ca79;
+        background-color: #efe7ca99;
         box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
         backdrop-filter: blur(3px);
     }
