@@ -56,57 +56,71 @@
 </script>
 
 {#if instance?.myself && instance.myself.role !== ''}
-    <div class="tabs">
-        <ButtonComponent onclick={() => { tab = 'users'; refreshUserReports(); }}>Users</ButtonComponent>
-        <ButtonComponent onclick={() => { tab = 'admin'; refreshUserReports(); }}>Admin</ButtonComponent>
-    </div>
-    <div class="container">
-        {#if tab === 'users'}
-            <div class="sidebar">
-                {#each userReports as report}
-                    <UserReportComponent
-                        report={report}
-                        onselect={() => { selectedUser = report.reported; }}
-                        onclose={() => closeUserReport(report)}
-                    />
-                {:else}
-                    <div style="width: 100%; text-align: center;">no user reports!</div>
-                {/each}
-            </div>
-            <div class="content">
-                {let userId = $state(1)}
-                <div>
-                    ID: <input type="number" bind:value={userId}>
-                    <ButtonComponent onclick={async () => { selectedUser = await instance.getUser(userId); }}>Select</ButtonComponent>
+    <div class="wrapper">
+        <div class="tabs">
+            <ButtonComponent onclick={() => { tab = 'users'; refreshUserReports(); }}>Users</ButtonComponent>
+            <ButtonComponent onclick={() => { tab = 'admin'; refreshUserReports(); }}>Admin</ButtonComponent>
+        </div>
+        <div class="container">
+            {#if tab === 'users'}
+                <div class="sidebar">
+                    {#each userReports as report}
+                        <UserReportComponent
+                            report={report}
+                            onselect={() => { selectedUser = report.reported; }}
+                            onclose={() => closeUserReport(report)}
+                        />
+                    {:else}
+                        <div style="width: 100%; text-align: center;">no user reports!</div>
+                    {/each}
                 </div>
-                {#if selectedUser}
+                <div class="content">
+                    {let userId = $state(1)}
                     <div>
-                        Username: {selectedUser.username}
+                        ID: <input type="number" bind:value={userId}>
+                        <ButtonComponent onclick={async () => { selectedUser = await instance.getUser(userId); }}>Select</ButtonComponent>
                     </div>
+                    {#if selectedUser}
+                        <div class="username">
+                            Username: {selectedUser.username}
+                        </div>
+                        <div class="changeAvatar">
+                            <ButtonComponent onclick={async () => {
+                                let avatar = await uploadAvatar();
+                                if (!avatar) return;
+                                selectedUser.adminSetAvatar(avatar);
+                            }}>Change Avatar</ButtonComponent>
+                        </div>
 
-                    <ButtonComponent onclick={async () => {
-                        let avatar = await uploadAvatar();
-                        if (!avatar) return;
-                        selectedUser.adminSetAvatar(avatar);
-                    }}>Change Avatar</ButtonComponent>
-
-                    <MarkdownComponent content={selectedUser.bio} editable maxlength="1000" onsubmit={content => selectedUser.adminSetBio(content)} />
-                {/if}
-            </div>
-        {:else if tab === 'admin'}
-            <div class="content">
-                <ButtonComponent onclick={setSetting.bind(this, 'allow_create_accounts', true)}>Enable account creation</ButtonComponent>
-                <ButtonComponent type="critical" onclick={setSetting.bind(this, 'allow_create_accounts', false)}>Disable account creation</ButtonComponent>
-            </div>
-        {/if}
+                        <MarkdownComponent content={selectedUser.bio} editable maxlength="1000" onsubmit={content => selectedUser.adminSetBio(content)} />
+                    {/if}
+                </div>
+            {:else if tab === 'admin'}
+                <div class="content">
+                    <ButtonComponent onclick={setSetting.bind(this, 'allow_create_accounts', true)}>Enable account creation</ButtonComponent>
+                    <ButtonComponent type="critical" onclick={setSetting.bind(this, 'allow_create_accounts', false)}>Disable account creation</ButtonComponent>
+                </div>
+            {/if}
+        </div>
     </div>
 {/if}
 
 <style>
+    .wrapper {
+        background-color: #b2a075;
+        background-image: conic-gradient(from 60deg at 56.25% calc(425% / 6), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 60deg at 56.25% calc(425% / 6), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 180deg at 43.75% calc(425% / 6), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 180deg at 43.75% calc(425% / 6), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from -60deg at 50% calc(175% / 12), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from -60deg at 50% calc(175% / 12), transparent 0deg, transparent 0.5deg, #c6b282 0.5deg, #c6b282 119.5deg, transparent 119.5deg, transparent 120deg);
+        background-position: 0 0, 19px 33px, 0 0, 19px 33px, 19px 0, 0 33px;
+        background-size: 38px 66px;
+    }
     .tabs {
-        padding: 8px;
+        padding: 12px;
+        margin: 8px;
         display: flex;
         gap: 8px;
+        border-radius: 8px;
+        background-color: #efe7ca79;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(3px);
     }
 
     .container {
@@ -115,12 +129,13 @@
     }
 
     .sidebar {
-        background-color: rgba(0, 0, 0, 0.15);
-        border-top: rgba(0, 0, 0, 0.5) solid 3px;
-        border-right: rgba(0, 0, 0, 0.5) solid 3px;
-        border-top-right-radius: 8px;
+        background-color: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(3px);
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+        border-radius: 8px;
         width: 240px;
         padding: 4px;
+        margin: 8px;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
@@ -130,5 +145,27 @@
     .content {
         padding: 16px;
         flex: 1;
+        background-color: rgba(240, 248, 255, 0.5);
+        backdrop-filter: blur(3px);
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+        border-radius: 8px;
+        margin: 8px;
+    }
+    .username {
+        margin: 8px 0px 5px 0px;
+        font-size:medium;
+        background-color: rgba(122, 213, 255, 0.5);
+        border-bottom: 3px solid rgba(0, 0, 0, 0.25);
+        width: fit-content;
+        padding: 5px;
+        border-radius: 8px;
+    }
+    .changeAvatar {
+        margin: 5px 0px 5px 0px;
+    }
+    input {
+        padding: 6px;
+        background-color: rgba(255, 255, 255, 0.5);
+        border-radius: 5px;
     }
 </style>
