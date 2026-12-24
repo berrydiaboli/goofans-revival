@@ -4,8 +4,8 @@ export default function ({ app, db }) {
     app.post('/auth/login', requireAltcha(db), async (req, res) => {
         if (
             !req.body ||
-            !req.body.username || typeof req.body.username !== 'string' ||
-            !req.body.password || typeof req.body.password !== 'string'
+            typeof req.body.username !== 'string' ||
+            typeof req.body.password !== 'string'
         ) {
             res.status(400).json({error: "Invalid parameters"});
             return;

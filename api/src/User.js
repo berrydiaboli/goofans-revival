@@ -17,13 +17,19 @@ export default class User {
         this.bio = data.bio;
         /** @type {string?} */
         this.country = data.country;
+        /** @type {boolean} */
+        this.banned = data.banned;
+        /** @type {number?} */
+        this.bannedUntil = data.bannedUntil;
+        /** @type {string?} */
+        this.bannedReason = data.bannedReason;
     }
 
     toJSON() {
         return {
             id: this.id,
             username: this.username,
-            isAdmin: this.isAdmin,
+            role: this.role,
             creationDate: this.creationDate,
             bio: this.bio,
             country: this.country
@@ -73,6 +79,22 @@ export default class User {
         await this._goofans._request(`/admin/users/setAvatar`, {
             method: 'POST',
             body: formData
+        });
+    }
+
+    /**
+     * moderator only
+     * @param {string} reason
+     * @param {number?} duration in milliseconds
+     */
+    async adminBan(reason, duration) {
+        await this._goofans._request(`/admin/users/ban`, {
+            method: 'POST',
+            body: {
+                userId: this.id,
+                reason,
+                duration
+            }
         });
     }
 }

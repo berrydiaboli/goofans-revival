@@ -370,6 +370,22 @@ export default class Database {
     }
 
     /**
+     * @param {string} userId 
+     * @param {string} reason 
+     * @param {number?} duration in milliseconds
+     * @returns {boolean}
+     */
+    async banUser(userId, reason, duration) {
+        const res = await this.pool.query(`
+            UPDATE users
+            SET banned_until = $3,
+                banned_reason = $2
+            WHERE id = $1
+        `, [userId, reason, (duration !== null && duration !== undefined) ? Date.now() + duration : 0]);
+        return (res.rowCount ?? 0) > 0;
+    }
+
+    /**
      * @param {number} page 
      * @param {number} pageSize 
      * @returns {Promise<UserReportObject[]>}

@@ -93,6 +93,16 @@
                         </div>
 
                         <MarkdownComponent content={selectedUser.bio} editable maxlength="1000" onsubmit={content => selectedUser.adminSetBio(content)} />
+
+                        <div>
+                            {let banDuration = $state(1)}
+                            ban duration (hours): <input type="number" bind:value={banDuration} /><br/>
+                            {let reason = $state("")}
+                            reason: <input type="text" bind:value={reason} /><br/>
+                            <ButtonComponent type="critical" onclick={() => selectedUser.adminBan(reason, banDuration * 60 * 60 * 1000)}>Ban</ButtonComponent>
+                            <ButtonComponent type="critical" onclick={() => selectedUser.adminBan(reason)}>Perma-Ban</ButtonComponent>
+                            <ButtonComponent onclick={() => selectedUser.adminBan('', 0)}>Unban</ButtonComponent>
+                        </div>
                     {/if}
                 </div>
             {:else if tab === 'admin'}

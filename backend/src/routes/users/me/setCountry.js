@@ -7,7 +7,7 @@ export default function ({ app, db }) {
 
         if (
             !req.body ||
-            !req.body.country || typeof req.body.country !== 'string' || !countries.has(req.body.country.trim().toUpperCase())
+            typeof req.body.country !== 'string' || !countries.has(req.body.country.trim().toUpperCase())
         ) {
             res.status(400).json({error: "Invalid parameters"});
             return;

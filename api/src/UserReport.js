@@ -18,7 +18,7 @@ export default class UserReport {
     }
 
     async close() {
-        await this._goofans._request('/admin/users/closeUserReport', {
+        await this._goofans._request('/admin/users/closeReport', {
             method: 'POST',
             body: { reportId: this.id }
         });

@@ -157,7 +157,7 @@ export default class GooFans {
      * @param {number} page
      */
     async getUserReports(page = 0) {
-        return (await this._request(`/admin/users/getUserReports?page=${page}`)).map(data => new UserReport(data, this));
+        return (await this._request(`/admin/users/getReports?page=${page}`)).map(data => new UserReport(data, this));
     }
 
     /**

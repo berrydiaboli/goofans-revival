@@ -17,8 +17,8 @@ export default function ({ app, db }) {
 
         if (
             !req.body ||
-            !req.body.userId || typeof req.body.userId !== 'string' || !userIdRegex.test(req.body.userId) || req.body.userId === user.id ||
-            !req.body.reason || typeof req.body.reason !== 'string' || req.body.reason.trim().length < 3 || req.body.reason.trim().length > 200
+            typeof req.body.userId !== 'string' || !userIdRegex.test(req.body.userId) || req.body.userId === user.id ||
+            typeof req.body.reason !== 'string' || req.body.reason.trim().length < 3 || req.body.reason.trim().length > 200
         ) {
             res.status(400).json({ error: 'Invalid parameters' });
             return;

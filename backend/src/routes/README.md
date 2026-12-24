@@ -27,7 +27,19 @@ example body:
 }
 ```
 
-## `POST /admin/users/closeUserReport`
+## `POST /admin/users/ban`
+bans the user
+
+example body:
+```js
+{
+    "userId": "0",
+    "reason": "ban reason",
+    "duration": 60 * 60 * 1000 // in milliseconds, duration can be set to 0 to unban someone or made null to permanently ban
+}
+```
+
+## `POST /admin/users/closeReport`
 closes a user report
 
 example body:
@@ -39,7 +51,7 @@ example body:
 
 returns 404 if report does not exist
 
-## `GET /admin/users/getUserReports`
+## `GET /admin/users/getReports`
 returns an array of UserReportObjects
 
 ## `POST /admin/users/setAvatar`

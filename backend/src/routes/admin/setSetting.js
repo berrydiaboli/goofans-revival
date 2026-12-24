@@ -4,7 +4,7 @@ export default function ({ app, db }) {
     app.post('/admin/setSetting', requireSession(db, { adminOnly: true }), async (req, res) => {
         if (
             !req.body ||
-            !req.body.key || typeof req.body.key !== 'string' ||
+            typeof req.body.key !== 'string' ||
             !('value' in req.body)
         ) {
             res.status(400).json({ error: 'Invalid parameters' });

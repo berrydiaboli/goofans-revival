@@ -8,8 +8,8 @@ export default function ({ app, db }) {
 
         if (
             !req.body ||
-            !req.body.userId || typeof req.body.userId !== 'string' || !userIdRegex.test(req.body.userId) ||
-            !req.body.bio || typeof req.body.bio !== 'string' || req.body.bio.trim().length > 1000
+            typeof req.body.userId !== 'string' || !userIdRegex.test(req.body.userId) ||
+            typeof req.body.bio !== 'string' || req.body.bio.trim().length > 1000
         ) {
             res.status(400).json({ error: "Invalid parameters" });
             return;

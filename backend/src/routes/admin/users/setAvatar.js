@@ -39,7 +39,7 @@ export default function ({ app, db }) {
             if (
                 !req.file ||
                 !req.body ||
-                !req.body.userId || typeof req.body.userId !== 'string' || !userIdRegex.test(req.body.userId)
+                typeof req.body.userId !== 'string' || !userIdRegex.test(req.body.userId)
             ) {
                 res.status(400).json({ error: "Invalid parameters" });
                 return;

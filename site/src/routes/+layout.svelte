@@ -123,7 +123,19 @@
 		<!-- This is the main body-->
 		<div id="pageBorders" class="pageBorders" style:background-image="url(/src/lib/assets/themes/{theme.id}/border.png)">
 			<div class="page">
-				<div class="content" style="min-height: 500px;">{@render children()}</div>
+				<div class="content" style="min-height: 500px;">
+					{#if !instance?.myself || !instance.myself.banned}
+						{@render children()}
+					{:else}
+						<div class="banned">
+							<span style:font-size="2em">You have been banned {instance.myself.bannedUntil === 0 ? 'permanently' : `until ${new Date(instance.myself.bannedUntil).toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'short'})}` }.</span>
+							{#if instance.myself.bannedReason && instance.myself.bannedReason.length > 0}
+								<span>Reason: {instance.myself.bannedReason}</span>
+							{/if}
+							<ButtonComponent type="critical" onclick={logOut}>Log Out</ButtonComponent>
+						</div>
+					{/if}
+				</div>
 			</div>
 		</div>
 		<div id="bottom" class="bottom" style:background-image="url(/src/lib/assets/themes/{theme.id}/bottom.png)"></div>
@@ -226,6 +238,14 @@
 			margin: 0px 24px;
 			border: 5px solid #362d17;
 			background-color: #c6b282;
+
+			.banned {
+				display: flex;
+				padding: 16px;
+				flex-direction: column;
+				align-items: center;
+				gap: 16px;
+			}
 		}
 	}
 	.bottom {
