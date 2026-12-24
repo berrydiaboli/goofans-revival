@@ -325,25 +325,29 @@ export default class Database {
     /**
      * @param {string} userId
      * @param {string} country 
+     * @returns {Promise<boolean>}
      */
     async setCountry(userId, country) {
-        await this.pool.query(`
+        const res = await this.pool.query(`
             UPDATE users
             SET country = $2
             WHERE id = $1
         `, [userId, country]);
+        return (res.rowCount ?? 0) > 0;
     }
 
     /**
      * @param {string} userId
      * @param {string} bio 
+     * @returns {Promise<boolean>}
      */
     async setBio(userId, bio) {
-        await this.pool.query(`
+        const res = await this.pool.query(`
             UPDATE users
             SET bio = $2
             WHERE id = $1
         `, [userId, bio]);
+        return (res.rowCount ?? 0) > 0;
     }
 
     /**

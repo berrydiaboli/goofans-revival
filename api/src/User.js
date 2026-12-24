@@ -1,3 +1,5 @@
+import FormData from 'form-data';
+
 export default class User {
     constructor(data, goofans) {
         /** @type {import('./GooFans.js').default} */
@@ -42,6 +44,35 @@ export default class User {
                 userId: this.id,
                 reason
             }
+        });
+    }
+
+    /**
+     * moderator only
+     * @param {string} bio 
+     */
+    async adminSetBio(bio) {
+        await this._goofans._request(`/admin/users/setBio`, {
+            method: 'POST',
+            body: {
+                userId: this.id,
+                bio
+            }
+        });
+    }
+
+    /**
+     * moderator only
+     * @param {File | Blob} file
+     */
+    async adminSetAvatar(file) {
+        const formData = new FormData();
+        formData.append('userId', this.id);
+        formData.append('avatar', file);
+
+        await this._goofans._request(`/admin/users/setAvatar`, {
+            method: 'POST',
+            body: formData
         });
     }
 }

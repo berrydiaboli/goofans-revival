@@ -17,7 +17,7 @@
     {#if !collapsed}
     <span>{report.reason}</span>
     <div class="buttons">
-        <ButtonComponent type="account" href="/user/{report.reported.id}" newtab="true">Go to profile</ButtonComponent>
+        <ButtonComponent type="account" href="/user/{report.reported.id}" newtab>Go to profile</ButtonComponent>
         <ButtonComponent onclick={onselect}>Select</ButtonComponent>
         <ButtonComponent type="critical" onclick={onclose}>Close</ButtonComponent>
     </div>

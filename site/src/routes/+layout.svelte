@@ -52,8 +52,8 @@
 					<CollapsedButtonComponent title="GooFans" href="/">
 						<ButtonComponent type="collapsed">Leaderboards</ButtonComponent>
 						<ButtonComponent type="collapsed">News & Updates</ButtonComponent>
-						<ButtonComponent type="collapsed" href="https://discord.goofans.net/" newtab="true">Discord</ButtonComponent>
-						<ButtonComponent type="collapsed" href="https://goofans.com" newtab="true">Old GooFans</ButtonComponent>
+						<ButtonComponent type="collapsed" href="https://discord.goofans.net/" newtab>Discord</ButtonComponent>
+						<ButtonComponent type="collapsed" href="https://goofans.com" newtab>Old GooFans</ButtonComponent>
 					</CollapsedButtonComponent>
 				</li>
 				<li>

@@ -1,4 +1,3 @@
-import { countries } from '@goofans/shared';
 import { requireSession } from '../../../util.js';
 
 export default function ({ app, db }) {

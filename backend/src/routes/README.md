@@ -16,7 +16,18 @@ returns an object, use to check server is working and such
 }
 ```
 
-## `POST /admin/closeUserReport`
+## `POST /admin/setSetting`
+sets the site_setting whatever
+
+example body:
+```js
+{
+    "key": "allow_create_accounts",
+    "value": false
+}
+```
+
+## `POST /admin/users/closeUserReport`
 closes a user report
 
 example body:
@@ -28,17 +39,21 @@ example body:
 
 returns 404 if report does not exist
 
-## `GET /admin/getUserReports`
+## `GET /admin/users/getUserReports`
 returns an array of UserReportObjects
 
-## `POST /admin/setSetting`
-sets the site_setting whatever
+## `POST /admin/users/setAvatar`
+sets someones avatar picture, body must be a FormData with a image set in the `avatar` property & a id in the `userId` property.
+acceptable image types are png, jpeg, webp, gif
+
+## `POST /admin/users/setBio`
+sets bio of selected user
 
 example body:
 ```js
 {
-    "key": "allow_create_accounts",
-    "value": false
+    "userId": "0",
+    "bio": "asfdsjdffgdhdgjfb"
 }
 ```
 

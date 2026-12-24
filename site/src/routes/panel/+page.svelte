@@ -6,6 +6,8 @@
     import { onMount } from "svelte";
     import { User, UserReport } from "@goofans/api";
     import UserReportComponent from "#lib/components/panel/UserReportComponent.svelte";
+    import MarkdownComponent from "#lib/components/MarkdownComponent.svelte";
+    import { validAvatarMimes } from "@goofans/shared";
 
     /** @type {import('@goofans/api').default?} */
     let instance = $state(null);
@@ -32,6 +34,17 @@
     async function closeUserReport(report) {
         await report.close();
         await refreshUserReports();
+    }
+
+    /** @returns {Promise<File?>} */
+    function uploadAvatar() {
+        return new Promise((resolve) => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = validAvatarMimes.values().toArray().join(',');
+            input.onchange = () => resolve(input.files?.[0] ?? null);
+            input.click();
+        });
     }
 
     /** @type {User?} */
@@ -63,13 +76,21 @@
             <div class="content">
                 {let userId = $state(1)}
                 <div>
-                    ID: <input type="number" value={userId}>
+                    ID: <input type="number" bind:value={userId}>
                     <ButtonComponent onclick={async () => { selectedUser = await instance.getUser(userId); }}>Select</ButtonComponent>
                 </div>
                 {#if selectedUser}
                     <div>
                         Username: {selectedUser.username}
                     </div>
+
+                    <ButtonComponent onclick={async () => {
+                        let avatar = await uploadAvatar();
+                        if (!avatar) return;
+                        selectedUser.adminSetAvatar(avatar);
+                    }}>Change Avatar</ButtonComponent>
+
+                    <MarkdownComponent content={selectedUser.bio} editable maxlength="1000" onsubmit={content => selectedUser.adminSetBio(content)} />
                 {/if}
             </div>
         {:else if tab === 'admin'}
